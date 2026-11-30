@@ -222,3 +222,44 @@
     margin: 14px 18px 18px;
   }
 }
+
+/* close button: right side (RTL start), white and easy to hit */
+.cz__close {
+  inset-inline-end: auto;
+  inset-inline-start: 14px;
+  top: 14px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+}
+.cz__close svg {
+  width: 18px;
+  height: 18px;
+}
+.cz__close:hover {
+  background: var(--white);
+}
+.cz__head {
+  padding-inline-start: 72px;
+}
+@media (max-width: 700px) {
+  .cz__head {
+    padding-inline-start: 66px;
+    touch-action: none;
+  }
+  /* grabber hint: the sheet can be pulled down */
+  .cz__head::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 4px;
+    background: rgba(249, 205, 191, 0.45);
+  }
+}

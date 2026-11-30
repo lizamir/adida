@@ -78,11 +78,6 @@ export function renderFaq(el) {
 
 /** Footer: contact card (who, where, how to reach) + photo carousel, then the giant wordmark. */
 export function renderFooter(el) {
-  const slides = [
-    { src: "images/adi-portrait-900.webp", label: "עדי, היוצרת של Adida", alt: "עדי, היוצרת של Adida" },
-    { src: "images/products/bundle-little-miss-1080.webp", label: "חבילת לידה", alt: "חבילת לידה של Adida" },
-    { src: "images/products/tote-gold-1080.webp", label: "תיק בד בזהב", alt: "תיק בד עם צללית בזהב" },
-  ];
   el.innerHTML = `
     <div class="wrap foot" id="contact">
       <div class="foot__card" data-reveal>
@@ -100,10 +95,10 @@ export function renderFooter(el) {
           <a class="btn btn--light" href="tel:+${BRAND.phoneIntl}">${ICONS.phone}<span>התקשרו</span></a>
         </div>
       </div>
-      <div class="foot__media" data-reveal>
-        ${slides.map((sl, i) => `<figure class="foot__slide" ${i ? "" : "data-on"}><img src="${sl.src}" alt="${esc(sl.alt)}" ${i ? 'loading="lazy"' : ""} decoding="async"><figcaption>${esc(sl.label)}</figcaption></figure>`).join("")}
-        <div class="foot__dots">${slides.map((_, i) => `<button type="button" aria-label="תמונה ${i + 1}" ${i ? "" : 'aria-current="true"'} data-slide="${i}"></button>`).join("")}</div>
-      </div>
+      <figure class="foot__media" data-reveal>
+        <img src="images/adi-brand-1080.webp" srcset="images/adi-brand-600.webp 600w, images/adi-brand-1080.webp 1080w" sizes="(max-width: 900px) 92vw, 46vw" alt="עדי, היוצרת של Adida" loading="lazy" decoding="async">
+        <figcaption>עדי, היוצרת של Adida</figcaption>
+      </figure>
     </div>
     <div class="wrap foot__bar">
       <a class="footer__logo" href="#top" aria-label="Adida, לראש העמוד">${logoSvg()}</a>
@@ -111,25 +106,4 @@ export function renderFooter(el) {
       <p>© ${new Date().getFullYear()} Adida · התמונות עובדו לרקע סטודיו, ההדמיות להמחשה</p>
     </div>
     <p class="footer__giant" aria-hidden="true">ADIDA</p>`;
-
-  // gentle auto-advancing photo carousel with dots
-  const slidesEl = [...el.querySelectorAll(".foot__slide")];
-  const dots = [...el.querySelectorAll("[data-slide]")];
-  let i = 0;
-  const show = (n) => {
-    i = (n + slidesEl.length) % slidesEl.length;
-    slidesEl.forEach((s, k) => s.toggleAttribute("data-on", k === i));
-    dots.forEach((d, k) => d.toggleAttribute("aria-current", k === i));
-  };
-  dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.slide))));
-  // Adi's photo is seen first: autoplay starts only once the footer is on screen, after a pause
-  let timer = 0;
-  new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    if (!e.isIntersecting) return show(0);
-    timer = setTimeout(function next() {
-      if (!document.documentElement.hasAttribute("data-motion-off")) show(i + 1);
-      timer = setTimeout(next, 5000);
-    }, 7000);
-  }, { threshold: 0.4 }).observe(el.querySelector(".foot__media"));
 }

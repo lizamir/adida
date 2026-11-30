@@ -126,6 +126,19 @@ export function renderStore(el) {
   });
   form.addEventListener("submit", (e) => e.preventDefault());
   $(".cz__close", el).addEventListener("click", close);
+  // tap anywhere outside the panel (on the store itself) closes it
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!current) return;
+    e.stopImmediatePropagation();
+    close();
+  }, true);
+  // phones: swipe the panel header down to close
+  let pull = null;
+  $(".cz__head", el).addEventListener("pointerdown", (e) => (pull = e.clientY));
+  $(".cz__head", el).addEventListener("pointerup", (e) => {
+    if (pull !== null && e.clientY - pull > 50) close();
+    pull = null;
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (current) close();
