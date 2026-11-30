@@ -79,7 +79,7 @@ export function renderFaq(el) {
 /** Footer: contact card (who, where, how to reach) + photo carousel, then the giant wordmark. */
 export function renderFooter(el) {
   const slides = [
-    { src: "images/adi-1080.webp", label: "עדי, היוצרת של Adida", alt: "עדי עם עגלת תינוק" },
+    { src: "images/adi-portrait-900.webp", label: "עדי, היוצרת של Adida", alt: "עדי, היוצרת של Adida" },
     { src: "images/products/bundle-little-miss-1080.webp", label: "חבילת לידה", alt: "חבילת לידה של Adida" },
     { src: "images/products/tote-gold-1080.webp", label: "תיק בד בזהב", alt: "תיק בד עם צללית בזהב" },
   ];
@@ -122,5 +122,14 @@ export function renderFooter(el) {
     dots.forEach((d, k) => d.toggleAttribute("aria-current", k === i));
   };
   dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.slide))));
-  setInterval(() => !document.documentElement.hasAttribute("data-motion-off") && show(i + 1), 5000);
+  // Adi's photo is seen first: autoplay starts only once the footer is on screen, after a pause
+  let timer = 0;
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (!e.isIntersecting) return show(0);
+    timer = setTimeout(function next() {
+      if (!document.documentElement.hasAttribute("data-motion-off")) show(i + 1);
+      timer = setTimeout(next, 5000);
+    }, 7000);
+  }, { threshold: 0.4 }).observe(el.querySelector(".foot__media"));
 }

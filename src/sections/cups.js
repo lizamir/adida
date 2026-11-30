@@ -27,6 +27,7 @@ export function renderCups(el) {
         <div class="cups__stage">
           <canvas class="cups__canvas" role="img" aria-label="כוס זכוכית בתלת מימד שמשנה עיצוב"></canvas>
           <div class="cups__name"><b></b><span></span></div>
+          <p class="cups__swipe" aria-hidden="true"><i>←</i> החליקו לשינוי עיצוב <i>→</i></p>
         </div>
         <nav class="cups__steps" aria-label="סגנונות הכוס">
           <p class="cups__counter"><b>01</b><span>/ ${String(steps.length).padStart(2, "0")}</span></p>
@@ -71,14 +72,29 @@ export function renderCups(el) {
     big.style.transform = `translateX(${(p - 0.5) * 30}%)`;
   }
 
-  buttons.forEach((b) =>
-    b.addEventListener("click", () => {
-      const i = Number(b.dataset.step);
-      const total = el.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: el.offsetTop + (total * (i + 0.5)) / steps.length, behavior: document.documentElement.hasAttribute("data-motion-off") ? "auto" : "smooth" });
-      show(i);
-    }),
-  );
+  /** Jumps to a step: scrolls to its slice of the tall section and shows it. */
+  function goStep(i) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    const total = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: el.offsetTop + (total * (i + 0.5)) / steps.length, behavior: document.documentElement.hasAttribute("data-motion-off") ? "auto" : "smooth" });
+    show(i);
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => goStep(Number(b.dataset.step))));
+
+  // Swipe sideways on the cup to change the design (RTL: swipe left = next)
+  const stage = $(".cups__stage", el);
+  let swipe = null;
+  stage.addEventListener("pointerdown", (e) => (swipe = { x: e.clientX, y: e.clientY }));
+  stage.addEventListener("pointerup", (e) => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x;
+    const dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    goStep(index + (dx < 0 ? 1 : -1));
+    el.setAttribute("data-swiped", "");
+  });
+  stage.addEventListener("pointercancel", () => (swipe = null));
   window.addEventListener("scroll", onScroll, { passive: true });
   show(0);
 

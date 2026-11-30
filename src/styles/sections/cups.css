@@ -296,3 +296,44 @@
     font-size: 1.3rem;
   }
 }
+
+/* swipe area + hint (touch screens) */
+.cups__stage {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.cups__swipe {
+  display: none;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(23, 17, 15, 0.78);
+  color: var(--white);
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.cups__swipe i {
+  font-style: normal;
+  display: inline-block;
+  animation: swipe-nudge 1.6s ease-in-out infinite;
+}
+@keyframes swipe-nudge {
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@media (hover: none), (max-width: 760px) {
+  .cups__swipe {
+    display: block;
+  }
+}
+.cups[data-swiped] .cups__swipe {
+  opacity: 0;
+}
