@@ -40,7 +40,11 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f26fa9'/%3E%3Cpath d='M32 50s-15-9.8-15-21a8.6 8.6 0 0 1 15-5.3A8.6 8.6 0 0 1 47 29c0 11.2-15 21-15 21Z' fill='%2317110f'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+    <!-- fonts load without blocking the first paint -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;700&family=Great+Vibes&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;700&family=Great+Vibes&display=swap" /></noscript>
+    <link rel="preload" as="image" href="images/store-poster-m.webp" media="(max-width: 760px)" />
+    <link rel="preload" as="image" href="images/store-poster-d.webp" media="(min-width: 761px)" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -49,7 +53,10 @@
     <a class="skip" href="#main">דילוג לתוכן</a>
     <header class="header"></header>
     <main id="main">
-      <section id="top" class="store" aria-label="החנות"></section>
+      <section id="top" class="store" aria-label="החנות">
+        <!-- painted before JavaScript runs; replaced by the live store -->
+        <picture class="store__poster"><source media="(max-width: 760px)" srcset="images/store-poster-m.webp" /><img src="images/store-poster-d.webp" width="1440" height="900" fetchpriority="high" alt="חנות Adida: קיר ורוד עם הלוגו ומוט של בגדי גוף מודפסים" /></picture>
+      </section>
       <section id="cups" class="cups" aria-label="בר הכוסות"></section>
       <section id="collection" class="section section--salmon"></section>
       <section id="how" class="section section--pink"></section>
