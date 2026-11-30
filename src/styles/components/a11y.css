@@ -53,6 +53,17 @@
 /* on phones the store tab bar spans the bottom, so lift the button above it */
 @media (max-width: 700px) {
   .a11y {
-    bottom: 150px;
+    bottom: 14px;
+    inset-inline-end: 12px;
+    transition: bottom 0.3s ease, opacity 0.3s ease;
+  }
+  .a11y__toggle {
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
+  }
+  /* over the 3D store the tab bar + arrows own the bottom edge */
+  html[data-store-view] .a11y {
+    bottom: 142px;
   }
 }

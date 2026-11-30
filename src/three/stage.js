@@ -11,7 +11,8 @@ export function createStage(canvas, { fov = 32, position = [0, 1.2, 6], target =
     alpha: true,
     preserveDrawingBuffer: keepBuffer,
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // phones: cap the pixel ratio so three scenes stay smooth
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 760 ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // Neutral keeps flat wall colors true to the palette; ACES gives a softer product look.
   renderer.toneMapping = neutral ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;

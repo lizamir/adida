@@ -267,3 +267,32 @@
     display: none;
   }
 }
+
+/* phones: compact header so the cup gets the screen */
+@media (max-width: 760px) {
+  .cups .kicker {
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+  }
+  .cups .title {
+    font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+    line-height: 1.1;
+  }
+  .cups__formula {
+    margin-top: 8px;
+    font-size: 0.78rem;
+  }
+  .cups__cta {
+    margin-top: 2px;
+    font-size: 0.9rem;
+  }
+  .cups__big {
+    font-size: 6.5rem;
+  }
+  .cups__name {
+    bottom: 58px;
+  }
+  .cups__name b {
+    font-size: 1.3rem;
+  }
+}

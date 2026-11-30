@@ -325,3 +325,28 @@
     gap: 0;
   }
 }
+
+/* phones: keep the 3D box in view (sticky, compact) while picking options below */
+@media (max-width: 960px) {
+  .studio__stage {
+    position: sticky;
+    top: calc(var(--header-h) - 6px);
+    z-index: 5;
+    height: 40vh;
+    min-height: 260px;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 0 0 1px rgba(23, 17, 15, 0.06),
+      0 16px 30px -18px rgba(90, 20, 30, 0.45);
+  }
+  .studio__hint {
+    top: 12px;
+    inset-inline-start: 14px;
+  }
+  .bx-item {
+    min-height: 48px;
+  }
+  .bx__text input {
+    font-size: 1.35rem;
+  }
+}

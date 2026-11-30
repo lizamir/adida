@@ -383,3 +383,49 @@ html[data-motion-off] .mo__strip {
     order: -1;
   }
 }
+
+/* phones: lighter footer card, shorter photo, arch a bit lower */
+@media (max-width: 700px) {
+  .foot__card {
+    padding: 26px 20px;
+    border-radius: 22px;
+  }
+  .foot__title {
+    font-size: 1.8rem;
+  }
+  .foot__about {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .foot__media {
+    min-height: 340px;
+    border-radius: 22px;
+  }
+  .foot__btns .wa-link,
+  .foot__btns .btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .foot__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .foot__bar nav {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .mo__arch {
+    height: 64%;
+  }
+  .mo__arch .title {
+    font-size: 2.2rem;
+  }
+  .stat {
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .stat__n {
+    font-size: 2.6rem;
+  }
+}

@@ -83,7 +83,8 @@ p {
 .section {
   position: relative;
   padding-block: clamp(84px, 11vw, 150px);
-  overflow: hidden;
+  /* clip (not hidden) so sticky children like the gift-box stage still stick */
+  overflow: clip;
 }
 .section--salmon {
   background: var(--salmon);
@@ -176,5 +177,22 @@ html[data-motion-off] [data-reveal] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* phones: tighter vertical rhythm and readable leads */
+@media (max-width: 700px) {
+  .section {
+    padding-block: 72px;
+  }
+  .head {
+    margin-bottom: 32px;
+  }
+  .title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+  .lead {
+    margin-top: 14px;
+    font-size: 1rem;
   }
 }

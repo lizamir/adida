@@ -148,7 +148,13 @@ export function renderStore(el) {
   $(".store__arrow--next", el).addEventListener("click", () => (close(), scene?.step(1)));
   $(".store__arrow--prev", el).addEventListener("click", () => (close(), scene?.step(-1)));
   let inView = true;
-  new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.5 }).observe(el);
+  new IntersectionObserver(
+    ([e]) => {
+      inView = e.isIntersecting;
+      document.documentElement.toggleAttribute("data-store-view", e.intersectionRatio > 0.15);
+    },
+    { threshold: [0, 0.15, 0.5] },
+  ).observe(el);
   document.addEventListener("keydown", (e) => {
     if (!inView || current || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
     if (e.key === "ArrowLeft") scene?.step(1);

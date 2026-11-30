@@ -187,3 +187,21 @@
     max-height: 48vh;
   }
 }
+
+/* phones: room for the arrows, cards a bit larger */
+@media (max-width: 600px) {
+  .arc {
+    height: 400px;
+  }
+  .arc__card {
+    width: 62vw;
+  }
+  .arc__caption {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .arc__title {
+    font-size: 1.15rem;
+  }
+}

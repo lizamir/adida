@@ -242,13 +242,13 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
   function applyCamera() {
     const yaw = rig.yaw + rig.pan;
     dir.set(-Math.sin(yaw), 0, -Math.cos(yaw));
-    const back = portrait() ? -1.4 : -2.1;
-    const base = new THREE.Vector3(dir.x * (rig.dolly + back), EYE + (portrait() ? 0.15 : 0), dir.z * (rig.dolly + back));
+    const back = portrait() ? -0.4 : -2.1;
+    const base = new THREE.Vector3(dir.x * (rig.dolly + back), EYE + (portrait() ? 0.5 : 0), dir.z * (rig.dolly + back));
     lookTarget.copy(base).addScaledVector(dir, 3);
-    lookTarget.y = rig.lookY;
+    lookTarget.y = rig.lookY + (portrait() ? 0.45 : 0);
     camera.position.copy(base).lerp(focus.pos, focus.k);
     lookTarget.lerp(focus.look, focus.k);
-    camera.fov = portrait() ? 70 : 53;
+    camera.fov = portrait() ? 64 : 53;
     camera.updateProjectionMatrix();
     camera.lookAt(lookTarget);
     // key light from behind the viewer, so items cast soft shadows on the wall

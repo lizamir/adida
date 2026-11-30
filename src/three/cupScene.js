@@ -50,6 +50,8 @@ export function createCupScene(canvas) {
     cup.group.rotation.y = baseRot + spin;
     cup.group.position.y = Math.sin(t * 1.3) * 0.04;
     floaters.animate(dt, t, pointer);
+    // tall phone screens: step back so the cup and pedestal fit the frame
+    camera.position.z = camera.aspect < 0.8 ? 10.5 : 7.8;
     camera.position.x += (pointer.x * 0.9 - camera.position.x) * 0.05;
     camera.position.y += (1.5 - pointer.y * 0.5 - camera.position.y) * 0.05;
     camera.lookAt(lookAt);
