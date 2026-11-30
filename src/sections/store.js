@@ -29,7 +29,9 @@ function patternPreview(id) {
 }
 
 export function renderStore(el) {
-  el.innerHTML = `
+  const painted = el.querySelector(".store__poster");
+  // append (not replace) so the still image painted by index.html stays untouched
+  el.insertAdjacentHTML("beforeend", `
     <canvas class="store__canvas" role="img" aria-label="חנות תלת ממדית של Adida. משתמשים בלשוניות למטה כדי לעבור בין מחלקות"></canvas>
     <div class="store__loading" aria-hidden="true"><span></span></div>
     <div class="store__label" aria-hidden="true"><b></b><span></span></div>
@@ -68,7 +70,7 @@ export function renderStore(el) {
       </form>
       <a class="wa-link wa-link--block cz__cta" href="${whatsappLink("היי עדי, עיצבתי פריט באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה, שולחים לעדי</span></a>
       <p class="price-note cz__price">${esc(PRICE_NOTE)}</p>
-    </aside>`;
+    </aside>`);
 
   const canvas = $(".store__canvas", el);
   const label = $(".store__label", el);
@@ -189,20 +191,29 @@ export function renderStore(el) {
   // A still picture of the store paints first (fast first screen). It stays as the
   // fallback when 3D is off (reduced motion, weak device, no WebGL) and fades out
   // once the live scene renders.
-  canvas.insertAdjacentHTML(
-    "afterend",
-    `<picture class="store__poster"><source media="(max-width: 760px)" srcset="images/store-poster-m.webp"><img src="images/store-poster-d.webp" width="1440" height="900" fetchpriority="high" alt="חנות Adida: קיר ורוד עם הלוגו ומוט של בגדי גוף מודפסים בשמות ובדוגמאות"></picture>`,
-  );
+  if (!painted)
+    canvas.insertAdjacentHTML(
+      "afterend",
+      `<picture class="store__poster"><source media="(max-width: 760px)" srcset="images/store-poster-m.webp"><img src="images/store-poster-d.webp" width="1440" height="900" fetchpriority="high" alt="חנות Adida: קיר ורוד עם הלוגו ומוט של בגדי גוף מודפסים בשמות ובדוגמאות"></picture>`,
+    );
   if (!use3D()) {
     el.setAttribute("data-static", "");
     return;
   }
 
-  // load three.js only after the page has painted and the browser is idle
-  const idle = (cb) => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 600));
-  const start = () => idle(boot);
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+  // three.js boots on the visitor's first interaction (touch, scroll, mouse, key)
+  // or after a short quiet period, so it never competes with the first paint
+  let booted = false;
+  const kickoff = () => {
+    if (booted) return;
+    booted = true;
+    ["pointerdown", "pointermove", "wheel", "scroll", "keydown", "touchstart"].forEach((t) => window.removeEventListener(t, kickoff));
+    boot();
+  };
+  ["pointerdown", "pointermove", "wheel", "scroll", "keydown", "touchstart"].forEach((t) =>
+    window.addEventListener(t, kickoff, { once: true, passive: true }),
+  );
+  window.addEventListener("load", () => setTimeout(kickoff, 4000), { once: true });
 
   function boot() {
     document.fonts.load("700 40px Fredoka").finally(async () => {

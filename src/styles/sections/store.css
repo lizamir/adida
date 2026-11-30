@@ -422,3 +422,11 @@
   opacity: 0;
   pointer-events: none;
 }
+/* the intro belongs to the first screen only: it steps aside once the visitor starts browsing */
+.store__intro {
+  transition: opacity 0.4s ease;
+}
+.store[data-moved] .store__intro {
+  opacity: 0;
+  pointer-events: none;
+}
