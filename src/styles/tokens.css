@@ -1,10 +1,10 @@
-/* Adida tokens: candy showroom walls (pink, lilac, orange, lime) + salmon paper,
-   magenta accents, near-black ink. Headlines in rounded Fredoka. */
+/* Adida tokens. Curated palette: pink leads, orange second, salmon/cream/peach neutrals,
+   ink for text; lilac and yellow only as small accents (logo marks, stickers).
+   Headlines in rounded Fredoka. */
 :root {
   --pink: #f26fa9;
   --lilac: #b69cf8;
   --orange: #ff8a1f;
-  --lime: #a6e22e;
   --peach: #f6b8a2;
   --salmon: #f9cdbf;
   --salmon-2: #f4bba9;

@@ -479,3 +479,102 @@ html[data-motion-off] .mo__strip {
 div.footer__giant::before {
   content: attr(data-word);
 }
+
+/* gift finder inside the arch */
+.finder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+.finder__opt {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(23, 17, 15, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.finder__opt[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.finder__results {
+  list-style: none;
+  width: min(380px, 100%);
+  margin: 16px auto 0;
+  padding: 0;
+  text-align: start;
+}
+.finder__item {
+  display: grid;
+  grid-template-columns: 48px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.finder__item img {
+  width: 48px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.finder__name {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.finder__name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.finder__add {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--ink);
+  cursor: pointer;
+}
+.finder__add svg {
+  width: 19px;
+  height: 19px;
+}
+/* the arch grows to fit the finder */
+.mo__arch {
+  height: 88%;
+  padding-top: 70px;
+}
+@media (max-width: 760px) {
+  #moments {
+    height: auto;
+    min-height: 0;
+    padding: 260px 0 0;
+  }
+  .mo__arch {
+    position: relative;
+    height: auto;
+    padding: 56px 18px 36px;
+  }
+  .finder__opt {
+    font-size: 0.88rem;
+    padding: 0 13px;
+  }
+}

@@ -44,10 +44,18 @@ export function createCupScene(canvas) {
 
   let baseRot = 0;
   let spin = 0;
+  // 360° turntable: extra rotation from the visitor's finger, with momentum
+  let turn = 0;
+  let turnV = 0;
+  let holding = false;
   stage.onFrame((dt, t) => {
     stepTweens(dt);
-    baseRot += dt * 0.4;
-    cup.group.rotation.y = baseRot + spin;
+    baseRot += holding ? 0 : dt * 0.4;
+    if (!holding) {
+      turn += turnV;
+      turnV *= 0.94;
+    }
+    cup.group.rotation.y = baseRot + spin + turn;
     cup.group.position.y = Math.sin(t * 1.3) * 0.04;
     floaters.animate(dt, t, pointer);
     // tall phone screens: step back so the cup and pedestal fit the frame
@@ -86,5 +94,22 @@ export function createCupScene(canvas) {
     if (!stage.isAnimating()) stage.renderOnce();
   }
 
-  return { setStep };
+  return {
+    setStep,
+    /** Finger down on the cup. */
+    grab() {
+      holding = true;
+      turnV = 0;
+    },
+    /** Finger moved by dx pixels since the last call. */
+    drag(dx) {
+      turn += dx * 0.012;
+      turnV = dx * 0.012;
+      if (!stage.isAnimating()) stage.renderOnce();
+    },
+    /** Finger up: keep spinning a little. */
+    release() {
+      holding = false;
+    },
+  };
 }

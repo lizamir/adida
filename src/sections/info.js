@@ -1,5 +1,6 @@
 // Process (pink), moments (paint splats), FAQ, contact + footer with the giant wordmark.
-import { PROCESS, MOMENTS, FAQ, PRICE_NOTE } from "../content/sections.js";
+import { PROCESS, MOMENTS, FAQ, PRICE_NOTE, FINDER } from "../content/sections.js";
+import { ICON_BAG, addAndConfirm } from "./basket.js";
 import { BRAND, ABOUT, whatsappLink } from "../content/brand.js";
 import { esc, title } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
@@ -57,10 +58,42 @@ export function renderMoments(el) {
     </div>
     <div class="mo__arch" data-reveal>
       <p class="kicker">${esc(MOMENTS.kicker)}</p>
-      ${title(MOMENTS)}
-      <p class="lead">לידה, יום הולדת, תודה לגננת, חברה שמגיע לה משהו יפה, או פשוט לעצמכם. לכל רגע יש מתנה עם שם.</p>
-      <a class="btn btn--dark" href="#studio">לבנות קופסה</a>
+      <h2 class="title">${esc(FINDER.title)}</h2>
+      <p class="lead">${esc(FINDER.lead)}</p>
+      <div class="finder" role="radiogroup" aria-label="${esc(FINDER.title)}">
+        ${FINDER.options.map((o, i) => `<button type="button" class="finder__opt" role="radio" aria-checked="${i === 0}" data-who="${o.id}">${esc(o.label)}</button>`).join("")}
+      </div>
+      <ul class="finder__results" role="list" aria-live="polite"></ul>
     </div>`;
+
+  // gift finder: one tap shows the fitting pieces, each with details and add-to-basket
+  const results = el.querySelector(".finder__results");
+  const showFor = (id) => {
+    const opt = FINDER.options.find((o) => o.id === id);
+    el.querySelectorAll(".finder__opt").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.who === id)));
+    results.innerHTML = opt.products
+      .map((pid) => PRODUCTS.find((p) => p.id === pid))
+      .map(
+        (p) => `<li class="finder__item">
+          <img src="images/products/${p.image}-600.webp" alt="" width="48" height="60" loading="lazy">
+          <button type="button" class="finder__name" data-open-product="${p.id}">${esc(p.title)}</button>
+          <button type="button" class="finder__add" data-add="${p.id}" aria-label="הוספת ${esc(p.title)} לסל">${ICON_BAG}</button>
+        </li>`,
+      )
+      .join("");
+  };
+  el.addEventListener("click", (e) => {
+    const who = e.target.closest(".finder__opt");
+    if (who) showFor(who.dataset.who);
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      const p = PRODUCTS.find((x) => x.id === add.dataset.add);
+      addAndConfirm({ title: p.title, detail: "כמו בתמונה או בהתאמה אישית", img: `images/products/${p.image}-600.webp` });
+    }
+    const name = e.target.closest("[data-open-product]");
+    if (name) document.dispatchEvent(new CustomEvent("adida:open-product", { detail: name.dataset.openProduct }));
+  });
+  showFor(FINDER.options[0].id);
 }
 
 export function renderFaq(el) {

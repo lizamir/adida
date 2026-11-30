@@ -7,6 +7,8 @@ import { PRICE_NOTE } from "../content/sections.js";
 import { $, $$, esc } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
 import { use3D } from "../lib/device.js";
+import { giftShareLink, shareLink, readShared } from "../lib/basket.js";
+import { ICON_BAG, ICON_SHARE, addAndConfirm, toast } from "./basket.js";
 import { drawPattern, makeCanvas } from "../three/textures/patterns.js";
 
 /** Tiny live preview of a print pattern, used as the pill icon. */
@@ -69,6 +71,10 @@ export function renderStore(el) {
         </label>
       </form>
       <a class="wa-link wa-link--block cz__cta" href="${whatsappLink("היי עדי, עיצבתי פריט באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה, שולחים לעדי</span></a>
+      <div class="cz__more">
+        <button type="button" class="add-btn" data-add>${ICON_BAG}<span>הוספה לסל</span></button>
+        <button type="button" class="add-btn add-btn--soft" data-share>${ICON_SHARE}<span>שלחו לחבר</span></button>
+      </div>
       <p class="price-note cz__price">${esc(PRICE_NOTE)}</p>
     </aside>`);
 
@@ -134,13 +140,25 @@ export function renderStore(el) {
     count.textContent = `${form.text.value.length}/18`;
   });
   form.addEventListener("submit", (e) => e.preventDefault());
-  $(".cz__close", el).addEventListener("click", close);
-  // tap anywhere outside the panel (on the store itself) closes it
-  canvas.addEventListener("pointerdown", (e) => {
+
+  /** Human summary of the current design, for the basket and share text. */
+  const designDetail = (item) => {
+    const p = PATTERNS.find((x) => x.id === item.data.pattern)?.label;
+    const c = COLORS.find((x) => x.id === item.data.color)?.label;
+    return `דוגמה: ${p} · צבע: ${c}${item.data.text ? ` · כיתוב: ${item.data.text}` : ""}`;
+  };
+  $("[data-add]", panel).addEventListener("click", () => {
     if (!current) return;
-    e.stopImmediatePropagation();
-    close();
-  }, true);
+    addAndConfirm({ title: KINDS[current.kind].name, detail: designDetail(current) });
+  });
+  $("[data-share]", panel).addEventListener("click", async () => {
+    if (!current) return;
+    const link = giftShareLink({ k: current.kind, i: current.index, p: current.data.pattern, c: current.data.color, t: current.data.text || "" });
+    const r = await shareLink(link, `עיצבתי ${KINDS[current.kind].name} ב־Adida, תראו:`);
+    if (r === "copied") toast("הקישור הועתק, אפשר להדביק לחבר");
+    if (r === "failed") toast("לא הצלחנו לשתף. נסו שוב");
+  });
+  $(".cz__close", el).addEventListener("click", close);
   // phones: swipe the panel header down to close
   let pull = null;
   $(".cz__head", el).addEventListener("pointerdown", (e) => (pull = e.clientY));
@@ -166,6 +184,25 @@ export function renderStore(el) {
       el.setAttribute("data-moved", "");
     }),
   );
+  /** Opens the item and design a friend shared (#gift=...). */
+  function openSharedGift() {
+    const shared = readShared();
+    if (shared?.type !== "gift") return;
+    const g = shared.data;
+    const item = scene.findItem(g.k, g.i);
+    if (!item) return;
+    const tab = TABS.find((t) => t.wall === item.wall && !t.zoom);
+    tabs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.tab === tab.id));
+    scene.goTo(tab);
+    scene.redesign(item, { pattern: g.p, color: g.c, text: g.t, patternColor: undefined });
+    el.setAttribute("data-moved", "");
+    setTimeout(() => {
+      open(item);
+      toast("קיבלתם עיצוב מחבר/ה. אפשר לשנות ולהזמין");
+    }, 1200);
+    history.replaceState(null, "", location.pathname);
+  }
+
   // side arrows + keyboard arrows (RTL: left = next wall)
   $(".store__arrow--next", el).addEventListener("click", () => (close(), scene?.step(1)));
   $(".store__arrow--prev", el).addEventListener("click", () => (close(), scene?.step(-1)));
@@ -213,7 +250,7 @@ export function renderStore(el) {
   ["pointerdown", "pointermove", "wheel", "scroll", "keydown", "touchstart"].forEach((t) =>
     window.addEventListener(t, kickoff, { once: true, passive: true }),
   );
-  window.addEventListener("load", () => setTimeout(kickoff, 4000), { once: true });
+  window.addEventListener("load", () => setTimeout(kickoff, readShared()?.type === "gift" ? 0 : 4000), { once: true });
 
   function boot() {
     document.fonts.load("700 40px Fredoka").finally(async () => {
@@ -223,6 +260,7 @@ export function renderStore(el) {
           onHover: showLabel,
           onSelect: open,
           onFirstFrame: () => el.setAttribute("data-3d", ""),
+        onTapOutside: () => close(),
           onWall: (i) => {
             const tab = TABS.find((t) => t.wall === i && !t.zoom);
             tabs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.tab === tab.id));
@@ -230,6 +268,7 @@ export function renderStore(el) {
           },
         });
         el.setAttribute("data-3d", "");
+        openSharedGift();
       } catch (err) {
         console.warn("3D store unavailable", err);
         el.setAttribute("data-no3d", "");

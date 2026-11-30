@@ -10,8 +10,9 @@ export const TABS = [
 ];
 
 /** Wall colors, in yaw order (0°, 90°, 180°, 270°). */
-export const WALLS = ["#f26fa9", "#b69cf8", "#ff8a1f", "#a6e22e"];
-export const FLOOR = "#f6b8a2";
+// Curated palette: pink leads, orange second, warm peach/rose neutrals (no lime or lilac on big surfaces).
+export const WALLS = ["#f26fa9", "#f7b39b", "#ff8a1f", "#f9c3d2"];
+export const FLOOR = "#fbd0c0";
 
 export const ONESIES = [
   { base: "#ffffff", pattern: "none", color: "blush", text: "הנסיכה הקטנה" },

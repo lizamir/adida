@@ -5,6 +5,7 @@ import { whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title, copyText, whenNear } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
 import { use3D } from "../lib/device.js";
+import { ICON_BAG, addAndConfirm, toast } from "./basket.js";
 
 /** One row in the "what goes in the box" list: index, name, add/remove mark. */
 const itemRow = (o, i) =>
@@ -60,6 +61,7 @@ export function renderStudio(el) {
             <p class="bx__label">המתנה שלכם</p>
             <p class="summary__text" aria-live="polite"></p>
             <a class="wa-link wa-link--block" data-send href="${whatsappLink("היי עדי, בניתי מתנה באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>שולחים לעדי בוואטסאפ</span></a>
+            <button type="button" class="add-btn bx-add" data-add>${ICON_BAG}<span>הוספת הקופסה לסל</span></button>
             <div class="summary__tools">
               <button type="button" class="bx-tool" data-copy>${ICONS.copy}<span>העתקת הסיכום</span></button>
               <button type="button" class="bx-tool" data-shot>${ICONS.download}<span>שמירת תמונה</span></button>
@@ -116,6 +118,11 @@ export function renderStudio(el) {
   }
 
   form.addEventListener("input", update);
+  $("[data-add]", el).addEventListener("click", () => {
+    const d = read();
+    if (!d.items.length) return toast("בחרו קודם מה נכנס לקופסה");
+    addAndConfirm({ title: `קופסת מתנה (${d.items.length} פריטים)`, detail: summaryText(d).replace(/\n/g, " · ") });
+  });
   form.addEventListener("submit", (e) => e.preventDefault());
 
   $("[data-copy]", el).addEventListener("click", async () => {

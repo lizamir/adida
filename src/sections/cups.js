@@ -6,6 +6,7 @@ import { whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title, whenNear } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
 import { use3D } from "../lib/device.js";
+import { ICON_BAG, addAndConfirm } from "./basket.js";
 
 const hex = (id) => COLORS.find((c) => c.id === id)?.hex ?? "#d9a441";
 
@@ -24,11 +25,12 @@ export function renderCups(el) {
           ${title(CUPS_SHOW)}
           <p class="cups__formula" aria-live="polite"></p>
           <a class="text-cta cups__cta" href="${whatsappLink("היי עדי, ראיתי את בר הכוסות באתר 🙂")}" target="_blank" rel="noopener">${ICONS.whatsapp}<span>להזמין כוס כזאת</span></a>
+          <button type="button" class="add-btn add-btn--soft cups__add" data-add>${ICON_BAG}<span>הוספה לסל</span></button>
         </div>
         <div class="cups__stage">
           <canvas class="cups__canvas" role="img" aria-label="כוס זכוכית בתלת מימד שמשנה עיצוב"></canvas>
           <div class="cups__name"><b></b><span></span></div>
-          <p class="cups__swipe" aria-hidden="true"><i>←</i> החליקו לשינוי עיצוב <i>→</i></p>
+          <p class="cups__swipe" aria-hidden="true"><i>←</i> סובבו את הכוס 360° · החלקה מהירה מחליפה עיצוב <i>→</i></p>
         </div>
         <nav class="cups__steps" aria-label="סגנונות הכוס">
           <p class="cups__counter"><b>01</b><span>/ ${String(steps.length).padStart(2, "0")}</span></p>
@@ -81,21 +83,39 @@ export function renderCups(el) {
     show(i);
   }
   buttons.forEach((b) => b.addEventListener("click", () => goStep(Number(b.dataset.step))));
+  $("[data-add]", el).addEventListener("click", () => {
+    const s = steps[index];
+    addAndConfirm({ title: `כוס זכוכית · ${s.result}`, detail: s.caption, img: "images/products/cup-daisies-600.webp" });
+  });
 
   // Swipe sideways on the cup to change the design (RTL: swipe left = next)
   const stage = $(".cups__stage", el);
+  // The cup turns 360° with the finger; a long, quick swipe also moves to the next design.
   let swipe = null;
-  stage.addEventListener("pointerdown", (e) => (swipe = { x: e.clientX, y: e.clientY }));
+  stage.addEventListener("pointerdown", (e) => {
+    swipe = { x: e.clientX, y: e.clientY, last: e.clientX, t: performance.now() };
+    scene?.grab();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!swipe) return;
+    scene?.drag(e.clientX - swipe.last);
+    swipe.last = e.clientX;
+  });
   stage.addEventListener("pointerup", (e) => {
     if (!swipe) return;
     const dx = e.clientX - swipe.x;
     const dy = e.clientY - swipe.y;
+    const fast = performance.now() - swipe.t < 350;
     swipe = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-    goStep(index + (dx < 0 ? 1 : -1));
+    scene?.release();
     el.setAttribute("data-swiped", "");
+    if (!fast || Math.abs(dx) < 90 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    goStep(index + (dx < 0 ? 1 : -1));
   });
-  stage.addEventListener("pointercancel", () => (swipe = null));
+  stage.addEventListener("pointercancel", () => {
+    swipe = null;
+    scene?.release();
+  });
   window.addEventListener("scroll", onScroll, { passive: true });
   show(0);
 

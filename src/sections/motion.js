@@ -8,7 +8,7 @@
 import { MARKS, MARK_COLORS } from "../lib/logo.js";
 import { motionAllowed, onMotionChange } from "../lib/motion.js";
 
-const SECTIONS = ["#collection", "#how", "#studio", "#moments", "#faq", ".footer"];
+const SECTIONS = ["#how", "#studio", "#moments", "#faq", ".footer"];
 const WAVE_H = 90;
 
 const markSvg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[k]}" fill="${MARK_COLORS[k]}"/></svg>`;

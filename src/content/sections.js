@@ -29,9 +29,22 @@ export const MOMENTS = {
     { title: "לידה", text: "חבילה שישמרו גם כשהבגד כבר קטן", color: "#f26fa9", ink: "#17110f" },
     { title: "יום הולדת", text: "חולצה, כוס או תיק עם השם שלו", color: "#ff8a1f", ink: "#17110f" },
     { title: "לגננת", text: "תודה שלא נגמרת במגירה", color: "#d8147a", ink: "#ffffff" },
-    { title: "לחברה", text: "כוס עם השם שלה, בסגנון שלה", color: "#b69cf8", ink: "#17110f" },
-    { title: "לבית", text: "נרות וצנצנות עם משפט קטן", color: "#ffd23f", ink: "#17110f" },
+    { title: "לחברה", text: "כוס עם השם שלה, בסגנון שלה", color: "#f9c3d2", ink: "#17110f" },
+    { title: "לבית", text: "נרות וצנצנות עם משפט קטן", color: "#f4bba9", ink: "#17110f" },
     { title: "לעצמכם", text: "כי מגיע לכם משהו יפה", color: "#f6b8a2", ink: "#17110f" },
+  ],
+};
+
+/** Gift finder: one question, a short list of fitting pieces (replaces site search). */
+export const FINDER = {
+  title: "למי המתנה?",
+  lead: "בוחרים למי, ומקבלים את מה שהכי מתאים מהשולחן של עדי.",
+  options: [
+    { id: "baby", label: "לתינוק או לתינוקת", products: ["bundle-little-miss", "onesie-lion"] },
+    { id: "friend", label: "לחברה", products: ["cup-leopard", "sleep-mask", "tote-gold"] },
+    { id: "teacher", label: "לגננת או למורה", products: ["cup-daisies", "tote-gold", "candle-jar"] },
+    { id: "home", label: "לבית", products: ["candle-jar", "cup-daisies"] },
+    { id: "me", label: "לעצמי", products: ["cup-leopard", "sleep-mask"] },
   ],
 };
 

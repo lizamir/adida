@@ -183,7 +183,7 @@ html[data-motion-off] [data-reveal] {
 /* phones: tighter vertical rhythm and readable leads */
 @media (max-width: 700px) {
   .section {
-    padding-block: 72px;
+    padding-block: 60px;
   }
   .head {
     margin-bottom: 32px;

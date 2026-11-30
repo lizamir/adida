@@ -9,7 +9,7 @@ export const MARKS = {
     "M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM12 2a3 3 0 0 1 3 3c0 1.1-.6 2-1.4 2.6A3 3 0 1 1 18.4 12 3 3 0 1 1 13.6 16.4 3 3 0 1 1 10.4 16.4 3 3 0 1 1 5.6 12 3 3 0 1 1 10.4 7.6 3 3 0 0 1 12 2Z",
 };
 
-export const MARK_COLORS = { heart: "#e8317f", sparkle: "#ff8a1f", daisy: "#7bbf1e" };
+export const MARK_COLORS = { heart: "#e8317f", sparkle: "#ff8a1f", daisy: "#b69cf8" };
 
 /**
  * Inline SVG logo.

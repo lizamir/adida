@@ -5,6 +5,7 @@ import { COLLECTION, PRICE_NOTE } from "../content/sections.js";
 import { REAL_ORDERS, whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
+import { ICON_BAG, addAndConfirm } from "./basket.js";
 import { motionAllowed } from "../lib/motion.js";
 
 const img = (p, sizes = "(max-width: 700px) 70vw, 300px", lazy = true) =>
@@ -164,10 +165,14 @@ export function renderCollection(el) {
         <ul class="pd__tags">${p.custom.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
         <div class="pd__actions">
           <a class="wa-link" href="${ask(p)}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה</span></a>
-          <a class="btn btn--light" href="#studio" data-close>לבנות קופסה</a>
+          <button type="button" class="add-btn" data-add>${ICON_BAG}<span>הוספה לסל</span></button>
         </div>
         <p class="price-note">${esc(PRICE_NOTE)}</p>
       </div>`;
+    $("[data-add]", dialog).addEventListener("click", () => {
+      addAndConfirm({ title: p.title, detail: "כמו בתמונה או בהתאמה אישית", img: `images/products/${p.image}-600.webp` });
+      dialog.close();
+    });
     dialog.showModal();
     $(".pd__close", dialog).focus();
   }
@@ -175,6 +180,10 @@ export function renderCollection(el) {
     if (e.target === dialog || e.target.closest(".pd__close, [data-close]")) dialog.close();
   });
   dialog.addEventListener("close", () => opener?.focus());
+  document.addEventListener("adida:open-product", (e) => {
+    const i = PRODUCTS.findIndex((p) => p.id === e.detail);
+    if (i >= 0) openDialog(i);
+  });
 
   layout();
   requestAnimationFrame(tick);

@@ -12,6 +12,7 @@ import "./styles/components/motion.css";
 import "./styles/sections/studio.css";
 import "./styles/sections/collection.css";
 import "./styles/sections/info.css";
+import "./styles/components/basket.css";
 import "./styles/components/a11y-touch.css";
 
 import { $ } from "./lib/dom.js";
@@ -24,8 +25,10 @@ import { renderCollection } from "./sections/collection.js";
 import { renderProcess, renderMoments, renderFaq, renderFooter } from "./sections/info.js";
 import { initReveal } from "./lib/reveal.js";
 import { initA11y } from "./lib/a11y.js";
+import { initBasket } from "./sections/basket.js";
 
 renderHeader($(".header"));
+initBasket();
 renderStore($("#top"));
 renderCups($("#cups"));
 renderCollection($("#collection"));

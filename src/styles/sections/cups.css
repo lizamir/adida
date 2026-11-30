@@ -329,9 +329,16 @@
     transform: translateX(-4px);
   }
 }
-@media (hover: none), (max-width: 760px) {
+.cups__swipe {
+  display: block;
+}
+@media (max-width: 760px) {
   .cups__swipe {
-    display: block;
+    font-size: 0.78rem;
+    white-space: normal;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    text-align: center;
   }
 }
 .cups[data-swiped] .cups__swipe {

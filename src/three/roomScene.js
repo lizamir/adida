@@ -94,7 +94,7 @@ function hanger() {
   return g;
 }
 
-export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWall } = {}) {
+export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWall, onTapOutside } = {}) {
   const stage = createStage(canvas, { fov: 50, position: [0, EYE, 0.01], target: [0, EYE, -1], neutral: true });
   const { scene, camera, renderer, key, rim } = stage;
   rim.intensity = 0;
@@ -136,6 +136,7 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
   });
 
   /** Registers a product so it can be hovered and redesigned. */
+  const kindCount = {};
   function addItem(wallIndex, kind, model, data, pos, { scale = 1, rot = [0, 0, 0], sway = false } = {}) {
     const root = new THREE.Group();
     root.position.copy(pos);
@@ -143,7 +144,8 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
     model.group.scale.setScalar(scale);
     root.add(model.group);
     walls[wallIndex].add(root);
-    const item = { kind, model, data: { ...data }, root, base: pos.clone(), scale, lift: 0, wall: wallIndex, sway, phase: Math.random() * 6 };
+    kindCount[kind] = (kindCount[kind] ?? -1) + 1;
+    const item = { kind, index: kindCount[kind], model, data: { ...data }, root, base: pos.clone(), scale, lift: 0, wall: wallIndex, sway, phase: Math.random() * 6, rot0: rot[1], spin: 0, spinV: 0 };
     root.userData.item = item;
     model.setDesign(toDesign(data));
     items.push(item);
@@ -242,13 +244,13 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
   function applyCamera() {
     const yaw = rig.yaw + rig.pan;
     dir.set(-Math.sin(yaw), 0, -Math.cos(yaw));
-    const back = portrait() ? -0.4 : -2.1;
+    const back = portrait() ? 0.2 : -2.1;
     const base = new THREE.Vector3(dir.x * (rig.dolly + back), EYE + (portrait() ? 0.5 : 0), dir.z * (rig.dolly + back));
     lookTarget.copy(base).addScaledVector(dir, 3);
     lookTarget.y = rig.lookY + (portrait() ? 0.45 : 0);
     camera.position.copy(base).lerp(focus.pos, focus.k);
     lookTarget.lerp(focus.look, focus.k);
-    camera.fov = portrait() ? 64 : 53;
+    camera.fov = portrait() ? 60 : 53;
     camera.updateProjectionMatrix();
     camera.lookAt(lookTarget);
     // key light from behind the viewer, so items cast soft shadows on the wall
@@ -361,13 +363,25 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
   // Drag (mouse or finger) turns the room freely; on release it snaps to the nearest wall.
   let drag = null;
   canvas.addEventListener("pointerdown", (e) => {
-    if (selected) return;
-    drag = { x: e.clientX, yaw: rig.yaw, moved: false };
+    if (selected) {
+      drag = { x: e.clientX, last: e.clientX, spin: true, moved: false, start: selected.spin };
+      selected.spinV = 0;
+      selected.userSpun = true;
+    } else drag = { x: e.clientX, yaw: rig.yaw, moved: false };
     canvas.setPointerCapture?.(e.pointerId);
   });
   canvas.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x;
+    if (drag.spin) {
+      if (Math.abs(dx) > 4) drag.moved = true;
+      // 360° turntable: the open item follows the finger, with momentum on release
+      selected.spin = drag.start + dx * 0.012;
+      selected.spinV = (e.clientX - drag.last) * 0.012;
+      drag.last = e.clientX;
+      kick();
+      return;
+    }
     if (Math.abs(dx) > 6) drag.moved = true;
     if (drag.moved) {
       hover(null);
@@ -378,6 +392,11 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
   });
   const endDrag = (e) => {
     if (!drag) return;
+    if (drag.spin) {
+      if (!drag.moved && e.type === "pointerup" && pick(e) !== selected) onTapOutside?.();
+      drag = null;
+      return;
+    }
     if (drag.moved) {
       const i = Math.round(rig.yaw / (Math.PI / 2));
       goToWall(((i % 4) + 4) % 4, true);
@@ -401,6 +420,16 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
       it.root.position.set(it.base.x, it.base.y + 0.04 * it.lift, it.base.z + n);
       it.model.group.scale.setScalar(it.scale * (1 + 0.08 * it.lift));
       if (it.sway) it.root.rotation.z = Math.sin(t * 0.9 + it.phase) * 0.025;
+      if (it === selected) {
+        if (!drag?.spin) {
+          it.spin += it.spinV + (it.userSpun ? 0 : dt * 0.6);
+          it.spinV *= 0.94;
+        }
+      } else if (it.spin) {
+        it.spin *= 0.86;
+        if (Math.abs(it.spin) < 0.001) it.spin = 0;
+      }
+      it.root.rotation.y = it.rot0 + it.spin;
     });
     applyCamera();
     if (first) {
@@ -427,7 +456,14 @@ export function createRoomScene(canvas, { onHover, onSelect, onFirstFrame, onWal
     step(dir) {
       goToWall((((wall + dir) % 4) + 4) % 4);
     },
+    findItem(kind, index) {
+      return items.find((it) => it.kind === kind && it.index === index) ?? null;
+    },
     select(item) {
+      if (selected && selected !== item) {
+        selected.spin = Math.atan2(Math.sin(selected.spin), Math.cos(selected.spin));
+        selected.userSpun = false;
+      }
       selected = item;
       hovered = null;
       onHover?.(null, null);
