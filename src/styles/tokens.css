@@ -1,0 +1,45 @@
+/* Adida tokens: candy showroom walls (pink, lilac, orange, lime) + salmon paper,
+   magenta accents, near-black ink. Headlines in rounded Fredoka. */
+:root {
+  --pink: #f26fa9;
+  --lilac: #b69cf8;
+  --orange: #ff8a1f;
+  --lime: #a6e22e;
+  --peach: #f6b8a2;
+  --salmon: #f9cdbf;
+  --salmon-2: #f4bba9;
+  --cream: #fff4ec;
+  --magenta: #c8106f;
+  --yellow: #ffd23f;
+  --ink: #17110f;
+  --muted: #5b3a33;
+  --white: #ffffff;
+  --line: rgba(23, 17, 15, 0.14);
+  --wa: #0e7a3f;
+  --wa-hover: #0b6634;
+
+  --f-display: "Fredoka", "Heebo", system-ui, sans-serif;
+  --f-ui: "Fredoka", "Heebo", system-ui, sans-serif;
+  --f-body: "Heebo", system-ui, sans-serif;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1280px;
+  --header-h: 76px;
+  --r: 14px;
+  --r-lg: 22px;
+  --shadow: 0 30px 60px -28px rgba(90, 20, 30, 0.45);
+  --shadow-soft: 0 16px 32px -18px rgba(90, 20, 30, 0.35);
+}
+
+:root[data-contrast] {
+  --muted: #2a1714;
+  --line: rgba(0, 0, 0, 0.5);
+  --magenta: #9a0052;
+}
+:root[data-big-text] {
+  font-size: 118%;
+}
+:root[data-links] a:not(.btn) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}

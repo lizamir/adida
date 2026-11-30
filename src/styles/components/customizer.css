@@ -1,0 +1,224 @@
+/* Redesign panel: salmon paper card in the site's language — condensed title,
+   numbered spec rows with rules, pattern pills with live previews, color tiles,
+   an underlined text field and the designed WhatsApp link. */
+.customizer {
+  padding: 0;
+  border-radius: 10px;
+  background: var(--salmon);
+  box-shadow:
+    0 2px 0 rgba(23, 17, 15, 0.08),
+    0 30px 60px -24px rgba(70, 10, 30, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+.cz__head {
+  position: relative;
+  padding: 26px 26px 18px;
+  background: var(--ink);
+  color: var(--salmon);
+  border-radius: 10px 10px 0 0;
+}
+.cz__head .mono {
+  color: var(--pink);
+}
+.cz__title {
+  margin-top: 6px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  color: var(--white);
+}
+.cz__caption {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+.cz__close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(249, 205, 191, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--salmon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.2s ease;
+}
+.cz__close:hover {
+  transform: rotate(90deg);
+  background: rgba(249, 205, 191, 0.12);
+}
+.cz__close svg {
+  width: 16px;
+  height: 16px;
+}
+.cz__form {
+  padding: 4px 26px 0;
+}
+.cz__group {
+  display: block;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(23, 17, 15, 0.16);
+}
+.cz__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.cz__label > span {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--magenta);
+}
+.cz__count {
+  margin-inline-start: auto;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+/* pattern pills with a tiny printed preview */
+.cz__patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cz-pattern {
+  position: relative;
+  cursor: pointer;
+}
+.cz-pattern input,
+.cz-color input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cz-pattern span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 5px 13px;
+  border-radius: 6px;
+  background: var(--white);
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.88rem;
+  box-shadow: 0 1px 0 rgba(23, 17, 15, 0.1);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.cz-pattern i {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background-size: cover;
+  border: 1px solid rgba(23, 17, 15, 0.12);
+}
+.cz-pattern:hover span {
+  transform: translateY(-2px);
+}
+.cz-pattern input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+}
+.cz-pattern input:checked + span i {
+  border-color: transparent;
+}
+
+/* color tiles */
+.cz__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cz-color {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.cz-color span {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(23, 17, 15, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cz-color input:checked + span {
+  box-shadow:
+    inset 0 0 0 3px var(--salmon),
+    0 0 0 2px var(--ink);
+  transform: translateY(-2px);
+}
+.cz-color em {
+  font-style: normal;
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+}
+.cz-pattern input:focus-visible + span,
+.cz-color input:focus-visible + span {
+  outline: 3px solid var(--magenta);
+  outline-offset: 2px;
+}
+
+/* underlined text field */
+.cz__text input {
+  width: 100%;
+  padding: 4px 0 10px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.cz__text input::placeholder {
+  color: rgba(23, 17, 15, 0.35);
+}
+.cz__text input:focus {
+  outline: none;
+  border-bottom-color: var(--magenta);
+}
+.cz__cta {
+  margin: 20px 26px 24px;
+  width: auto;
+}
+
+@media (max-width: 700px) {
+  .cz__head {
+    padding: 18px 18px 14px;
+  }
+  .cz__title {
+    font-size: 2.6rem;
+  }
+  .cz__form {
+    padding: 0 18px;
+  }
+  .cz__cta {
+    margin: 14px 18px 18px;
+  }
+}

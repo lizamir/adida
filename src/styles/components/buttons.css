@@ -1,0 +1,341 @@
+/* Compact label buttons (small caps, tight radius), like the reference's
+   "join" button. WhatsApp actions stay WhatsApp green with the glyph. */
+.btn {
+  --h: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: var(--h);
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn--sm {
+  --h: 40px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+}
+.btn--lg {
+  --h: 56px;
+  padding: 0 28px;
+  font-size: 1.02rem;
+}
+.btn--pink {
+  background: var(--magenta);
+  color: var(--white);
+  box-shadow: 0 10px 22px -12px rgba(200, 16, 111, 0.8);
+}
+.btn--pink:hover {
+  background: #a90c5d;
+}
+.btn--ink {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn--line {
+  border-color: var(--ink);
+  background: transparent;
+}
+.btn--line:hover {
+  background: rgba(23, 17, 15, 0.06);
+}
+.btn--wa {
+  background: var(--wa);
+  color: var(--white);
+  box-shadow: 0 10px 22px -12px rgba(14, 122, 63, 0.8);
+}
+.btn--wa:hover {
+  background: var(--wa-hover);
+}
+.btn--icon {
+  width: 46px;
+  padding: 0;
+  background: var(--white);
+  border-color: var(--line);
+}
+
+/* Designed WhatsApp link: compact ink pill with a green glyph bubble and a sliding arrow.
+   Replaces the big green block button everywhere. */
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-block: 5px;
+  padding-inline: 5px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -14px rgba(23, 17, 15, 0.9);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.wa-link__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #25d366;
+  color: var(--white);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.wa-link__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.wa-link::after {
+  content: "←";
+  font-size: 1.05rem;
+  transition: transform 0.25s ease;
+}
+.wa-link:hover {
+  transform: translateY(-2px);
+}
+.wa-link:hover .wa-link__icon {
+  transform: rotate(-14deg) scale(1.08);
+}
+.wa-link:hover::after {
+  transform: translateX(-4px);
+}
+.wa-link--light {
+  background: var(--white);
+  color: var(--ink);
+}
+.wa-link--block {
+  width: 100%;
+  justify-content: space-between;
+}
+.wa-link--block > span:nth-child(2) {
+  margin-inline-end: auto;
+}
+
+/* Quiet text button: small glyph + label with a drawn underline. */
+.text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.98rem;
+  color: var(--ink);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 100% 82%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+.text-cta svg {
+  width: 17px;
+  height: 17px;
+}
+.text-cta::after {
+  content: "←";
+  transition: transform 0.25s ease;
+}
+.text-cta:hover {
+  background-size: 0% 1px;
+}
+.text-cta:hover::after {
+  transform: translateX(-5px);
+}
+
+/* Header pill: soft gradient, inner highlight, icon bubble, light sweep on hover. */
+.pill-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding-block: 4px;
+  padding-inline: 4px 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #e2368c 0%, #c8106f 100%);
+  color: var(--white);
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 8px 20px -10px rgba(200, 16, 111, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pill-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.pill-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 14px 26px -12px rgba(200, 16, 111, 0.95);
+}
+.pill-cta:hover::before {
+  transform: translateX(120%);
+}
+.pill-cta__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  color: #1fa855;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pill-cta__icon svg {
+  width: 19px;
+  height: 19px;
+}
+.pill-cta:hover .pill-cta__icon {
+  transform: rotate(-12deg) scale(1.06);
+}
+@media (max-width: 480px) {
+  .pill-cta {
+    padding-inline: 4px;
+  }
+  .pill-cta__label {
+    display: none;
+  }
+}
+
+/* ===== Button system v3 (React Bits-like): 44px pills, medium weight,
+   a small diagonal arrow that slips out on hover. RTL: the arrow points up-left. ===== */
+:root {
+  --arrow-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 17 7 7'/%3E%3Cpath d='M7 15V7h8'/%3E%3C/svg%3E");
+}
+.btn,
+.wa-link {
+  --h: 44px;
+  min-height: var(--h);
+  padding: 0 20px;
+  gap: 8px;
+  border-radius: 999px;
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+.btn::after,
+.wa-link::after,
+.text-cta::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--arrow-out) center / contain no-repeat;
+  mask: var(--arrow-out) center / contain no-repeat;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.btn:hover::after,
+.wa-link:hover::after,
+.text-cta:hover::after {
+  transform: translate(-3px, -3px);
+}
+.btn--icon::after {
+  display: none;
+}
+/* WhatsApp: same pill, glyph inline (no bubble) */
+.wa-link {
+  padding: 0 18px;
+  background: var(--ink);
+  color: var(--white);
+}
+.wa-link__icon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: #25d366;
+}
+.wa-link__icon svg {
+  width: 18px;
+  height: 18px;
+}
+.wa-link:hover .wa-link__icon {
+  transform: none;
+}
+.wa-link--light {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(23, 17, 15, 0.08);
+}
+.wa-link--light .wa-link__icon {
+  color: #1fa855;
+}
+.btn--light {
+  background: var(--white);
+  color: var(--ink);
+}
+.btn--dark {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn svg {
+  width: 17px;
+  height: 17px;
+}
+/* round icon buttons (carousel prev/next) */
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(23, 17, 15, 0.08);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.round-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.round-btn:hover {
+  transform: scale(1.06);
+}
+.text-cta {
+  background-image: none;
+  gap: 6px;
+}
+.text-cta:hover {
+  background-image: none;
+  opacity: 0.8;
+}

@@ -1,0 +1,68 @@
+// Real pieces Adi made. Photos: Canva AI studio versions of her phone photos
+// (same product, cleaner background). For the onesie the AI made a blank-chest
+// version and the real phrase was added in a Hebrew handwriting font (scripts/onesie-compose.html).
+export const PRODUCTS = [
+  {
+    id: "bundle-little-miss",
+    label: "חבילת לידה",
+    caption: "לביקור הראשון",
+    title: "חבילת לידה Little Miss Perfect",
+    long: "בגד גוף לבן עם כיתוב בכחול עמוק, לצד מוצץ וקליפס פרחוני, ארוזים יחד עם המדבקה של Adida.",
+    custom: ["כיתוב ושם", "צבע ההדפס", "מה נכנס לחבילה"],
+    image: "bundle-little-miss",
+  },
+  {
+    id: "cup-leopard",
+    label: "כוס · נמר",
+    caption: "לחברה",
+    title: "כוס נמר עם שם בזהב",
+    long: "כוס זכוכית עם מכסה במבוק וקש זכוכית, דוגמת נמר בשחור ושם בכתב יד בזהב מטאלי.",
+    custom: ["שם", "צבע השם", "דוגמת רקע"],
+    image: "cup-leopard",
+  },
+  {
+    id: "cup-daisies",
+    label: "כוס · פרחים",
+    caption: "לאייס קפה",
+    title: "כוס הגינה",
+    long: "כוס זכוכית בצורת פחית עם מכסה במבוק וקש זכוכית, ופרחים בירוק עמוק מסביב.",
+    custom: ["דוגמה", "צבע", "שם או מילה"],
+    image: "cup-daisies",
+  },
+  {
+    id: "onesie-lion",
+    label: "בגד גוף",
+    caption: "עם משפט",
+    title: "בגד גוף עם משפט",
+    long: "אוברול לבן עם המשפט ״אני לא מסמיק, זה הצבע המקורי״ בכתב יד. אפשר משפט משלכם, שם או תאריך לידה.",
+    custom: ["משפט או שם", "סגנון כתב", "צבע"],
+    image: "onesie-lion",
+  },
+  {
+    id: "tote-gold",
+    label: "תיק בד",
+    caption: "בזהב מראה",
+    title: "תיק בד ״אין נסיך קומי״",
+    long: "תיק בד בצבע שמנת עם צללית גדולה ומשפט בזהב מראה שתופס את האור.",
+    custom: ["משפט", "צללית או איור", "גוון מטאלי"],
+    image: "tote-gold",
+  },
+  {
+    id: "sleep-mask",
+    label: "מסכת שינה",
+    caption: "עם כינוי",
+    title: "מסכת שינה DoDa SruFa",
+    long: "מסכת שינה כהה עם כינוי ואייקון בהדפס בהיר. לדודה, לחברה או לאמא טרייה שמגיע לה לישון.",
+    custom: ["כינוי", "אייקון", "צבע הדפס"],
+    image: "sleep-mask",
+  },
+  {
+    id: "candle-jar",
+    label: "צנצנת נר",
+    caption: "לבית",
+    title: "צנצנת נר Leaves fall, love grows",
+    long: "צנצנת זכוכית עם עלי שלכת ומשפט קטן, קשורה בחבל, על בסיס עץ עם מקום לנר.",
+    custom: ["משפט", "צבעי העלים", "דוגמה אחרת"],
+    image: "candle-jar",
+  },
+];

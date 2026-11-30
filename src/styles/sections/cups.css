@@ -1,0 +1,269 @@
+/* Cup bar: tall scroll track with a sticky stage whose color changes per step. */
+.cups {
+  --cups-bg: var(--lilac);
+  position: relative;
+  height: calc(var(--steps, 5) * 80vh + 20vh);
+  background: var(--cups-bg);
+  transition: background-color 0.7s ease;
+  color: var(--ink);
+}
+.cups__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* moving outlined word behind the cup */
+.cups__big {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.12em;
+  z-index: -1;
+  white-space: nowrap;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 15vw, 15rem);
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(23, 17, 15, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.cups__big span {
+  display: inline-block;
+  transition: transform 0.15s linear;
+}
+.cups__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 170px;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  height: 100%;
+  width: min(100% - var(--gutter) * 2, 1400px);
+  margin-inline: auto;
+  padding-top: var(--header-h);
+}
+.cups__copy,
+.cups__steps {
+  position: relative;
+  z-index: 2;
+}
+.cups .kicker {
+  color: inherit;
+  opacity: 0.75;
+}
+.cups .title {
+  color: inherit;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+}
+/* accent words in a light weight instead of a heavy outline: cleaner */
+.cups .hl {
+  color: inherit;
+  font-weight: 300;
+}
+.cups__formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  min-height: 32px;
+  font-family: var(--f-ui);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.cups__formula span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 17, 15, 0.25);
+  color: var(--ink);
+}
+.cups__formula .res {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.cups__formula b {
+  font-weight: 300;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+.cups__cta {
+  margin-top: 22px;
+}
+.cups__stage {
+  position: relative;
+  height: min(78vh, 760px);
+}
+.cups__canvas {
+  /* wider than its column so the floating add-ons are never clipped */
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 170%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.cups[data-3d] .cups__canvas {
+  opacity: 1;
+}
+.cups__name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.cups__name b {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.cups__name span {
+  font-family: var(--f-ui);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: rgba(23, 17, 15, 0.75);
+}
+.cups__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-family: var(--f-display);
+  font-weight: 300;
+}
+.cups__counter b {
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.cups__counter span {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+.cups__steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.cups__steps button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 1rem;
+  opacity: 0.65;
+  cursor: pointer;
+  text-align: start;
+  transition: opacity 0.2s ease;
+}
+.cups__steps button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  transition: all 0.3s ease;
+}
+.cups__steps button:hover,
+.cups__steps button[aria-current] {
+  opacity: 1;
+}
+.cups__steps button[aria-current] i {
+  width: 28px;
+  border-radius: 6px;
+  background: currentColor;
+}
+
+@media (max-width: 1100px) {
+  .cups__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cups__steps {
+    position: absolute;
+    bottom: 22px;
+    inset-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cups__steps ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .cups__counter {
+    margin: 0;
+  }
+  .cups__counter b {
+    font-size: 2.6rem;
+  }
+}
+@media (max-width: 760px) {
+  .cups {
+    height: calc(var(--steps, 5) * 70vh + 30vh);
+  }
+  .cups__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: 0;
+  }
+  .cups__copy {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .cups__canvas {
+    left: -10%;
+    width: 120%;
+  }
+  .cups .title {
+    font-size: clamp(2.8rem, 13vw, 3.6rem);
+  }
+  .cups__formula {
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .cups__cta {
+    margin-top: 12px;
+    min-height: 44px;
+  }
+  .cups__stage {
+    height: 100%;
+    min-height: 0;
+  }
+  .cups__name {
+    bottom: 64px;
+  }
+  .cups__steps {
+    justify-content: center;
+    bottom: 16px;
+  }
+  .cups__steps button {
+    font-size: 0;
+    width: 34px;
+    gap: 0;
+    justify-content: center;
+  }
+  .cups__counter {
+    display: none;
+  }
+}

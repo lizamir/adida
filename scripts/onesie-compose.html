@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:GL;src:url(GveretLevin.ttf)}
+body{margin:0}
+</style></head><body><canvas id="c" width="1080" height="1440"></canvas>
+<script>
+(async()=>{
+ await document.fonts.load('80px GL','אבג');
+ const img=new Image(); img.src='onesie-lion-blank.jpg'; await img.decode();
+ const c=document.getElementById('c'),x=c.getContext('2d');
+ x.drawImage(img,0,0,1080,1440);
+ x.save(); x.translate(800,520); x.rotate(-0.07);
+ x.globalCompositeOperation='multiply';
+ x.fillStyle='#1d2860'; x.direction='rtl'; x.textAlign='center'; x.font='58px GL';
+ x.fillText('אני לא מסמיק',0,-30); x.fillText('זה הצבע המקורי',0,34);
+ x.restore();
+ window.__out=c.toDataURL('image/jpeg',0.92); window.__done=true;
+})();
+</script></body></html>

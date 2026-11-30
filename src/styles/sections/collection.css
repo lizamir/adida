@@ -1,0 +1,189 @@
+/* Lineup: product photos in a row with small spaced labels underneath. */
+/* Arc carousel: cards fan out on a curve, center card upright. */
+.arc {
+  position: relative;
+  height: clamp(380px, 46vw, 520px);
+  margin-top: -10px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+.arc:active {
+  cursor: grabbing;
+}
+.arc:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--magenta);
+}
+.arc__track {
+  position: absolute;
+  inset: 24px 0 0;
+}
+.arc__card {
+  --shade: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(210px, 22vw, 290px);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--salmon-2);
+  box-shadow: 0 24px 50px -28px rgba(90, 20, 30, 0.55);
+  cursor: inherit;
+  transform-origin: 50% 120%;
+  will-change: transform;
+  user-select: none;
+}
+.arc__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.arc__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 17, 15, var(--shade)), transparent 70%);
+  pointer-events: none;
+}
+.arc__card[aria-current]::after {
+  background: none;
+}
+.arc__caption {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 360px) 44px;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4vw, 64px);
+  margin-top: 8px;
+  text-align: center;
+}
+.arc__title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.arc__meta {
+  margin-top: 2px;
+  font-family: var(--f-ui);
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.arc__more {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* product dialog */
+.pdialog {
+  width: min(980px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--salmon);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+.pdialog::backdrop {
+  background: rgba(23, 17, 15, 0.55);
+  backdrop-filter: blur(4px);
+}
+.pdialog[open] {
+  animation: pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.pd {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pd__media img {
+  width: 100%;
+  height: 100%;
+  max-height: 82vh;
+  object-fit: cover;
+}
+.pd__body {
+  padding: clamp(24px, 4vw, 48px);
+  align-self: center;
+}
+.pd__body > .mono {
+  color: var(--magenta);
+}
+.pd__title {
+  margin-top: 6px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+.pd__text {
+  margin-top: 14px;
+  color: var(--muted);
+}
+.pd__label {
+  margin-top: 26px;
+}
+.pd__tags {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pd__tags li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--f-ui);
+  font-size: 0.88rem;
+}
+.pd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.pd__close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pd__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 600px) {
+  .pd {
+    grid-template-columns: 1fr;
+  }
+  .pd__media img {
+    max-height: 48vh;
+  }
+}

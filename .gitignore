@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+.claude
+# original phone photos (people, kids, unedited) stay private
+assets-src

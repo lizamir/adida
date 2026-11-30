@@ -1,0 +1,109 @@
+/* Pills (radio/checkbox chips), color dots, text field. Shared by the 3D
+   customizer and the gift box. Active = black pill, like the store tab bar. */
+.pills,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill,
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+.pill input,
+.chip input,
+.dot input,
+.swatch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pill span,
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(23, 17, 15, 0.06);
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pill:hover span,
+.chip:hover span {
+  background: rgba(23, 17, 15, 0.12);
+}
+.pill input:checked + span,
+.chip input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+}
+.pill input:focus-visible + span,
+.chip input:focus-visible + span,
+.dot input:focus-visible + span,
+.swatch input:focus-visible + span {
+  outline: 3px solid var(--magenta);
+  outline-offset: 2px;
+}
+
+.dots,
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dot,
+.swatch {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 44px;
+  cursor: pointer;
+}
+.dot span,
+.swatch span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dot input:checked + span,
+.swatch input:checked + span {
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: scale(1.08);
+}
+.dot em,
+.swatch em {
+  font-style: normal;
+  font-family: var(--f-ui);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-family: var(--f-ui);
+  font-size: 1rem;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
