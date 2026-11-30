@@ -8,7 +8,17 @@ export const BRAND = {
   phoneIntl: "972507257190",
   email: "Adistrasler@gmail.com",
   area: "חריש",
+  // TODO(Adi): add her Instagram URL when the page is ready; the link appears automatically.
+  instagram: "",
+  // TODO(Adi): confirm pickup/shipping details.
+  delivery: "איסוף מחריש או משלוח, בתיאום אישי",
 };
+
+/**
+ * Real customer orders (photos of delivered gifts). Empty for now: the gallery
+ * section only renders once Adi adds items like { src, alt }.
+ */
+export const REAL_ORDERS = [];
 
 // Adi's own words (Nov 2026), lightly edited.
 export const ABOUT = {

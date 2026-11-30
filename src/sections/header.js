@@ -18,8 +18,8 @@ export function renderHeader(el) {
         ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join("")}
       </nav>
       <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="תפריט"><span></span><span></span></button>
-      <a class="header__logo" href="#top" aria-label="Adida, לראש העמוד">${logoSvg()}</a>
-      <a class="pill-cta header__cta" href="${whatsappLink("היי עדי, הגעתי מהאתר 🙂")}" target="_blank" rel="noopener"><span class="pill-cta__icon">${ICONS.whatsapp}</span><span class="pill-cta__label">דברו עם עדי</span></a>
+      <a class="header__logo" href="#top" aria-label="ADIDA GIFT STUDIO, לראש העמוד">${logoSvg()}</a>
+      <a class="pill-cta header__cta" aria-label="דברו עם עדי בוואטסאפ" href="${whatsappLink("היי עדי, הגעתי מהאתר 🙂")}" target="_blank" rel="noopener"><span class="pill-cta__icon">${ICONS.whatsapp}</span><span class="pill-cta__label">דברו עם עדי</span></a>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="ניווט בנייד" hidden>
       ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join("")}

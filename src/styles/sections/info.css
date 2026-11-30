@@ -474,3 +474,8 @@ html[data-motion-off] .mo__strip {
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+
+/* giant wordmark drawn from a data attribute: purely decorative, not read as text */
+div.footer__giant::before {
+  content: attr(data-word);
+}

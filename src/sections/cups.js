@@ -5,6 +5,7 @@ import { COLORS } from "../content/studio.js";
 import { whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title, whenNear } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
+import { use3D } from "../lib/device.js";
 
 const hex = (id) => COLORS.find((c) => c.id === id)?.hex ?? "#d9a441";
 
@@ -22,7 +23,7 @@ export function renderCups(el) {
           <p class="kicker">${esc(CUPS_SHOW.kicker)}</p>
           ${title(CUPS_SHOW)}
           <p class="cups__formula" aria-live="polite"></p>
-          <a class="text-cta cups__cta" target="_blank" rel="noopener">${ICONS.whatsapp}<span>להזמין כוס כזאת</span></a>
+          <a class="text-cta cups__cta" href="${whatsappLink("היי עדי, ראיתי את בר הכוסות באתר 🙂")}" target="_blank" rel="noopener">${ICONS.whatsapp}<span>להזמין כוס כזאת</span></a>
         </div>
         <div class="cups__stage">
           <canvas class="cups__canvas" role="img" aria-label="כוס זכוכית בתלת מימד שמשנה עיצוב"></canvas>
@@ -97,6 +98,16 @@ export function renderCups(el) {
   stage.addEventListener("pointercancel", () => (swipe = null));
   window.addEventListener("scroll", onScroll, { passive: true });
   show(0);
+
+  if (!use3D()) {
+    // real photos of Adi's cups instead of the 3D scene
+    el.setAttribute("data-static", "");
+    $(".cups__canvas", el).insertAdjacentHTML(
+      "afterend",
+      `<img class="cups__poster" src="images/products/cup-daisies-1080.webp" width="1080" height="1440" alt="כוס זכוכית עם פרחים ירוקים, מכסה במבוק וקש זכוכית" loading="lazy" decoding="async">`,
+    );
+    return;
+  }
 
   whenNear(el, async () => {
     const { createCupScene } = await import("../three/cupScene.js");

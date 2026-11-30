@@ -17,7 +17,7 @@ export const MARK_COLORS = { heart: "#e8317f", sparkle: "#ff8a1f", daisy: "#7bbf
  */
 export function logoSvg({ color = false, sub = "GIFT STUDIO", className = "logo-svg" } = {}) {
   const fill = (k) => (color ? MARK_COLORS[k] : "currentColor");
-  return `<svg class="${className}" viewBox="0 0 220 92" role="img" aria-label="Adida">
+  return `<svg class="${className}" viewBox="0 0 220 92" aria-hidden="true" focusable="false">
     <g transform="translate(74 0)">
       <path d="${MARKS.heart}" fill="${fill("heart")}" transform="translate(0 2) scale(.95)"/>
       <path d="${MARKS.sparkle}" fill="${fill("sparkle")}" transform="translate(25 0) scale(1.05)"/>

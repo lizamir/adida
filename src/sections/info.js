@@ -1,5 +1,5 @@
 // Process (pink), moments (paint splats), FAQ, contact + footer with the giant wordmark.
-import { PROCESS, MOMENTS, FAQ } from "../content/sections.js";
+import { PROCESS, MOMENTS, FAQ, PRICE_NOTE } from "../content/sections.js";
 import { BRAND, ABOUT, whatsappLink } from "../content/brand.js";
 import { esc, title } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
@@ -41,7 +41,7 @@ export function renderMoments(el) {
   }
   const tile = (t) =>
     t.type === "photo"
-      ? `<div class="mo-tile mo-tile--photo"><img src="images/products/${t.p.image}-600.webp" alt="" loading="lazy" decoding="async"></div>`
+      ? `<div class="mo-tile mo-tile--photo"><img src="images/products/${t.p.image}-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></div>`
       : `<div class="mo-tile mo-tile--tag" style="--bg:${t.m.color};--fg:${t.m.ink}"><b>${esc(t.m.title)}</b><span>${esc(t.m.text)}</span></div>`;
   const cols = Array.from({ length: 5 }, (_, c) => Array.from({ length: 5 }, (_, k) => pool[(c * 3 + k * 2) % pool.length]));
   el.innerHTML = `
@@ -88,23 +88,25 @@ export function renderFooter(el) {
           <div><dt>איפה</dt><dd>${esc(BRAND.area)}</dd></div>
           <div><dt>וואטסאפ</dt><dd><a href="${whatsappLink("היי עדי 🙂")}" target="_blank" rel="noopener" dir="ltr">${BRAND.phoneDisplay}</a></dd></div>
           <div><dt>מייל</dt><dd><a href="mailto:${BRAND.email}" dir="ltr">${BRAND.email}</a></dd></div>
-          <div><dt>מסירה</dt><dd>בתיאום אישי</dd></div>
+          <div><dt>איסוף / משלוח</dt><dd>${esc(BRAND.delivery)}</dd></div>
+          ${BRAND.instagram ? `<div><dt>אינסטגרם</dt><dd><a href="${BRAND.instagram}" target="_blank" rel="noopener">לעמוד של Adida</a></dd></div>` : ""}
         </dl>
         <div class="foot__btns">
           <a class="wa-link" href="${whatsappLink("היי עדי, הגעתי מהאתר ויש לי רעיון למתנה 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>כתבו לעדי</span></a>
           <a class="btn btn--light" href="tel:+${BRAND.phoneIntl}">${ICONS.phone}<span>התקשרו</span></a>
         </div>
+        <p class="price-note">${esc(PRICE_NOTE)}</p>
       </div>
       <figure class="foot__media" data-reveal>
-        <img src="images/adi-brand-1080.webp" srcset="images/adi-brand-600.webp 600w, images/adi-brand-1080.webp 1080w" sizes="(max-width: 900px) 92vw, 46vw" alt="עדי, היוצרת של Adida" loading="lazy" decoding="async">
+        <img src="images/adi-brand-1080.webp" srcset="images/adi-brand-600.webp 600w, images/adi-brand-1080.webp 1080w" sizes="(max-width: 900px) 92vw, 46vw" width="1080" height="1350" alt="עדי, היוצרת של Adida" loading="lazy" decoding="async">
         <figcaption>עדי, היוצרת של Adida</figcaption>
       </figure>
     </div>
     <div class="wrap foot__bar">
-      <a class="footer__logo" href="#top" aria-label="Adida, לראש העמוד">${logoSvg()}</a>
+      <a class="footer__logo" href="#top" aria-label="ADIDA GIFT STUDIO, לראש העמוד">${logoSvg()}</a>
       <nav aria-label="קישורים בתחתית"><a href="#top">החנות</a><a href="#collection">עבודות</a><a href="#studio">קופסת מתנה</a><a href="#faq">שאלות</a></nav>
       <p>© ${new Date().getFullYear()} Adida · התמונות עובדו לרקע סטודיו, ההדמיות להמחשה</p>
       <p class="foot__credit">עיצוב ופיתוח: <a href="https://lizhajage.co.il" target="_blank" rel="noopener">Liz Code &amp; Color</a></p>
     </div>
-    <p class="footer__giant" aria-hidden="true">ADIDA</p>`;
+    <div class="footer__giant" aria-hidden="true" data-word="ADIDA"></div>`;
 }

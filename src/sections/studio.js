@@ -1,8 +1,10 @@
 // 3D gift studio: choose items, pattern, print color, text and box; send to Adi on WhatsApp.
 import { STUDIO, ITEMS, PATTERNS, COLORS, BOXES } from "../content/studio.js";
+import { PRICE_NOTE } from "../content/sections.js";
 import { whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title, copyText, whenNear } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
+import { use3D } from "../lib/device.js";
 
 /** One row in the "what goes in the box" list: index, name, add/remove mark. */
 const itemRow = (o, i) =>
@@ -50,22 +52,27 @@ export function renderStudio(el) {
             </fieldset>
           </div>
           <label class="bx__group bx__text">
-            <span class="bx__label">שם או משפט</span>
+            <span class="bx__label">שם או משפט <em class="bx__count" aria-hidden="true">3/18</em></span>
             <input name="text" maxlength="18" value="ליה" placeholder="למשל: ליה" autocomplete="off" aria-describedby="text-hint">
-            <small id="text-hint" class="bx__hint">עד 18 תווים · מופיע על הפריטים ועל המכסה</small>
+            <small id="text-hint" class="bx__hint" aria-live="polite">עד 18 תווים · מופיע על הפריטים ועל המכסה</small>
           </label>
           <div class="summary">
             <p class="bx__label">המתנה שלכם</p>
             <p class="summary__text" aria-live="polite"></p>
-            <a class="wa-link wa-link--block" data-send target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>שולחים לעדי בוואטסאפ</span></a>
+            <a class="wa-link wa-link--block" data-send href="${whatsappLink("היי עדי, בניתי מתנה באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>שולחים לעדי בוואטסאפ</span></a>
             <div class="summary__tools">
               <button type="button" class="bx-tool" data-copy>${ICONS.copy}<span>העתקת הסיכום</span></button>
               <button type="button" class="bx-tool" data-shot>${ICONS.download}<span>שמירת תמונה</span></button>
             </div>
+            <p class="price-note">${esc(PRICE_NOTE)}</p>
             <p class="summary__status" role="status"></p>
           </div>
           <p class="note">${esc(STUDIO.note)}</p>
         </form>
+        <div class="bx-bar" aria-hidden="true">
+          <span class="bx-bar__count"></span>
+          <a class="wa-link" data-send tabindex="-1" href="${whatsappLink("היי עדי, בניתי מתנה באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>שולחים לעדי בוואטסאפ</span></a>
+        </div>
       </div>
     </div>`;
 
@@ -92,7 +99,17 @@ export function renderStudio(el) {
     const d = read();
     const text = summaryText(d);
     $(".summary__text", el).textContent = text;
-    $("[data-send]", el).href = whatsappLink(`היי עדי! בניתי מתנה באתר ואשמח להצעה:\n${text}`);
+    // encodeURIComponent (inside whatsappLink) keeps Hebrew and line breaks intact (%0A)
+    const href = whatsappLink(`היי עדי! בניתי מתנה באתר ואשמח להצעה:\n${text}`);
+    el.querySelectorAll("[data-send]").forEach((a) => (a.href = href));
+    const n = d.items.length;
+    $(".bx-bar__count", el).textContent = n ? `${n} פריטים בקופסה` : "הקופסה ריקה";
+    // live character counter for the 18-character limit
+    const len = d.text.length;
+    $(".bx__count", el).textContent = `${len}/18`;
+    $(".bx__count", el).toggleAttribute("data-full", len >= 18);
+    $("#text-hint", el).textContent =
+      len >= 18 ? "הגעתם ל־18 תווים, זה המקסימום. אפשר לקצר או לבחור כינוי." : "עד 18 תווים · מופיע על הפריטים ועל המכסה";
     if (!scene) return;
     ITEMS.forEach((i) => scene.setItem(i.id, d.items.some((x) => x.id === i.id)));
     scene.setDesign({ pattern: d.pattern.id, colorHex: d.color.hex, text: d.text, boxHex: d.box.hex });
@@ -113,7 +130,25 @@ export function renderStudio(el) {
     status.textContent = "התמונה נשמרה. אפשר לצרף אותה בוואטסאפ לעדי";
   });
 
+  // pinned send bar on phones while the builder is on screen
+  const bar = $(".bx-bar", el);
+  new IntersectionObserver(
+    ([e]) => {
+      bar.toggleAttribute("data-on", e.isIntersecting);
+      bar.setAttribute("aria-hidden", String(!e.isIntersecting));
+      $("a", bar).tabIndex = e.isIntersecting ? 0 : -1;
+      document.documentElement.toggleAttribute("data-bx-bar", e.isIntersecting);
+    },
+    { threshold: 0.05 },
+  ).observe(form);
+
   update();
+  if (!use3D()) {
+    el.setAttribute("data-3d", "");
+    $(".studio__canvas", el).outerHTML = `<img class="studio__poster" src="images/studio-poster.webp" width="1200" height="1106" alt="קופסת מתנה פתוחה עם כוס זכוכית, בגד גוף וקליפס מוצץ" loading="lazy" decoding="async">`;
+    $(".studio__hint", el).hidden = true;
+    return;
+  }
   whenNear(el, async () => {
     await document.fonts?.ready;
     const { createStudioScene } = await import("../three/studioScene.js");

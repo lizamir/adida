@@ -12,6 +12,7 @@ import "./styles/components/motion.css";
 import "./styles/sections/studio.css";
 import "./styles/sections/collection.css";
 import "./styles/sections/info.css";
+import "./styles/components/a11y-touch.css";
 
 import { $ } from "./lib/dom.js";
 import { renderHeader } from "./sections/header.js";

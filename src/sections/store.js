@@ -3,8 +3,10 @@
 import { TABS, KINDS, STORE_COPY } from "../content/store.js";
 import { PATTERNS, COLORS } from "../content/studio.js";
 import { whatsappLink } from "../content/brand.js";
+import { PRICE_NOTE } from "../content/sections.js";
 import { $, $$, esc } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
+import { use3D } from "../lib/device.js";
 import { drawPattern, makeCanvas } from "../three/textures/patterns.js";
 
 /** Tiny live preview of a print pattern, used as the pill icon. */
@@ -40,6 +42,10 @@ export function renderStore(el) {
     <button type="button" class="store__arrow store__arrow--next" aria-label="לקיר הבא">${ICONS.arrowLeft}</button>
     <p class="store__hint" aria-hidden="true">גררו כדי להסתובב בחנות</p>
     <div class="store__help" id="store-help" role="note" hidden><p>${esc(STORE_COPY.help)}</p></div>
+    <div class="store__intro">
+      <p>מתנות בעבודת יד עם שם, בעיצוב אישי</p>
+      <a class="wa-link" href="${whatsappLink("היי עדי, הגעתי מהאתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>כתבו לעדי</span></a>
+    </div>
     <p class="store__note">${esc(STORE_COPY.note)}</p>
     <a class="store__down" href="#collection">לקטלוג המלא <span aria-hidden="true">↓</span></a>
     <aside class="customizer" aria-labelledby="cz-title" hidden>
@@ -60,7 +66,8 @@ export function renderStore(el) {
           <input name="text" maxlength="18" autocomplete="off" placeholder="כתבו כאן…">
         </label>
       </form>
-      <a class="wa-link wa-link--block cz__cta" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה, שולחים לעדי</span></a>
+      <a class="wa-link wa-link--block cz__cta" href="${whatsappLink("היי עדי, עיצבתי פריט באתר 🙂")}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה, שולחים לעדי</span></a>
+      <p class="price-note cz__price">${esc(PRICE_NOTE)}</p>
     </aside>`;
 
   const canvas = $(".store__canvas", el);
@@ -179,23 +186,43 @@ export function renderStore(el) {
     helpBtn.setAttribute("aria-expanded", String(!help.hidden));
   });
 
-  document.fonts.load("700 40px Fredoka").finally(async () => {
-    try {
-      const { createRoomScene } = await import("../three/roomScene.js");
-      scene = createRoomScene(canvas, {
-        onHover: showLabel,
-        onSelect: open,
-        onFirstFrame: () => el.setAttribute("data-3d", ""),
-        onWall: (i) => {
-          const tab = TABS.find((t) => t.wall === i && !t.zoom);
-          tabs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.tab === tab.id));
-          el.setAttribute("data-moved", "");
-        },
-      });
-      el.setAttribute("data-3d", "");
-    } catch (err) {
-      console.warn("3D store unavailable", err);
-      el.setAttribute("data-no3d", "");
-    }
-  });
+  // A still picture of the store paints first (fast first screen). It stays as the
+  // fallback when 3D is off (reduced motion, weak device, no WebGL) and fades out
+  // once the live scene renders.
+  canvas.insertAdjacentHTML(
+    "afterend",
+    `<picture class="store__poster"><source media="(max-width: 760px)" srcset="images/store-poster-m.webp"><img src="images/store-poster-d.webp" width="1440" height="900" fetchpriority="high" alt="חנות Adida: קיר ורוד עם הלוגו ומוט של בגדי גוף מודפסים בשמות ובדוגמאות"></picture>`,
+  );
+  if (!use3D()) {
+    el.setAttribute("data-static", "");
+    return;
+  }
+
+  // load three.js only after the page has painted and the browser is idle
+  const idle = (cb) => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 600));
+  const start = () => idle(boot);
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+
+  function boot() {
+    document.fonts.load("700 40px Fredoka").finally(async () => {
+      try {
+        const { createRoomScene } = await import("../three/roomScene.js");
+        scene = createRoomScene(canvas, {
+          onHover: showLabel,
+          onSelect: open,
+          onFirstFrame: () => el.setAttribute("data-3d", ""),
+          onWall: (i) => {
+            const tab = TABS.find((t) => t.wall === i && !t.zoom);
+            tabs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.tab === tab.id));
+            el.setAttribute("data-moved", "");
+          },
+        });
+        el.setAttribute("data-3d", "");
+      } catch (err) {
+        console.warn("3D store unavailable", err);
+        el.setAttribute("data-no3d", "");
+      }
+    });
+  }
 }

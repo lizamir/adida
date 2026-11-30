@@ -1,14 +1,14 @@
 // "Gift with a name": draggable arc carousel of real work (momentum + snapping),
 // caption with prev/next under the center card, and a detail dialog.
 import { PRODUCTS } from "../content/products.js";
-import { COLLECTION } from "../content/sections.js";
-import { whatsappLink } from "../content/brand.js";
+import { COLLECTION, PRICE_NOTE } from "../content/sections.js";
+import { REAL_ORDERS, whatsappLink } from "../content/brand.js";
 import { $, $$, esc, title } from "../lib/dom.js";
 import { ICONS } from "../lib/icons.js";
 import { motionAllowed } from "../lib/motion.js";
 
 const img = (p, sizes = "(max-width: 700px) 70vw, 300px", lazy = true) =>
-  `<img src="images/products/${p.image}-600.webp" srcset="images/products/${p.image}-600.webp 600w, images/products/${p.image}-1080.webp 1080w" sizes="${sizes}" alt="${esc(p.title)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" draggable="false">`;
+  `<img src="images/products/${p.image}-600.webp" srcset="images/products/${p.image}-600.webp 600w, images/products/${p.image}-1080.webp 1080w" sizes="${sizes}" width="600" height="800" alt="${esc(p.title)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" draggable="false">`;
 
 const ask = (p) => whatsappLink(`היי עדי, ראיתי באתר את ״${p.title}״ ואשמח לשמוע עוד 🙂`);
 
@@ -35,6 +35,11 @@ export function renderCollection(el) {
       </div>
       <button type="button" class="round-btn arc__next" aria-label="הבא">${ICONS.arrowLeft}</button>
     </div>
+    ${
+      REAL_ORDERS.length
+        ? `<div class="wrap orders"><h3 class="orders__title">הזמנות אמיתיות שיצאו מהשולחן של עדי</h3><ul class="orders__grid" role="list">${REAL_ORDERS.map((o) => `<li><img src="${o.src}" alt="${esc(o.alt)}" width="600" height="600" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`
+        : ""
+    }
     <dialog class="pdialog" aria-labelledby="pd-title"><div class="pd"></div></dialog>`;
 
   const arc = $(".arc", el);
@@ -161,6 +166,7 @@ export function renderCollection(el) {
           <a class="wa-link" href="${ask(p)}" target="_blank" rel="noopener"><span class="wa-link__icon">${ICONS.whatsapp}</span><span>אני רוצה כזה</span></a>
           <a class="btn btn--light" href="#studio" data-close>לבנות קופסה</a>
         </div>
+        <p class="price-note">${esc(PRICE_NOTE)}</p>
       </div>`;
     dialog.showModal();
     $(".pd__close", dialog).focus();
