@@ -104,6 +104,7 @@ export function renderFooter(el) {
       <a class="footer__logo" href="#top" aria-label="Adida, לראש העמוד">${logoSvg()}</a>
       <nav aria-label="קישורים בתחתית"><a href="#top">החנות</a><a href="#collection">עבודות</a><a href="#studio">קופסת מתנה</a><a href="#faq">שאלות</a></nav>
       <p>© ${new Date().getFullYear()} Adida · התמונות עובדו לרקע סטודיו, ההדמיות להמחשה</p>
+      <p class="foot__credit">עיצוב ופיתוח: <a href="https://lizhajage.co.il" target="_blank" rel="noopener">Liz Code &amp; Color</a></p>
     </div>
     <p class="footer__giant" aria-hidden="true">ADIDA</p>`;
 }
