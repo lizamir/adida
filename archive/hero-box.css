@@ -1,0 +1,122 @@
+/* Archived 17.12.2026: the 3D-box hero (rounds 3-4). Kept for story chapter 3. Not imported. */
+/* ── hero: one screen on pink, giant centred headline, the box built under it ── */
+.hero { position: relative; height: 100svh; background: var(--pink); overflow: hidden; isolation: isolate; }
+/* a lavender halo where the box stands, and a blue one up top: depth without new colours */
+.hero::before { content: ""; position: absolute; inset: auto 10% -30% 10%; height: 75%; background: radial-gradient(closest-side, rgba(205, 180, 219, 0.75), transparent); z-index: 0; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: -30% 55% auto -15%; height: 70%; background: radial-gradient(closest-side, rgba(162, 210, 255, 0.45), transparent); z-index: 0; pointer-events: none; }
+
+/* three words. "אין לה" light and set in from the start, "תאומה." enormous, with a twin that leaves */
+.hero-title { position: absolute; z-index: 1; inset: calc(var(--header-h) - 1svh) 0 auto; margin: 0; font-family: var(--font-ribua), sans-serif; color: var(--ink); line-height: 0.8; letter-spacing: -0.03em; }
+.hero-title > span { display: block; white-space: nowrap; }
+.ht-1 { font-weight: 300; font-size: min(8.5vw, 14svh); padding-inline-start: 19vw; }
+.ht-2 { position: relative; width: max-content; margin-inline: auto; translate: -2vw 0; font-weight: 900; font-size: min(19.5vw, 31svh); margin-top: -0.06em; isolation: isolate; }
+.ht-word { position: relative; z-index: 2; }
+/* twin 1: blue copy that pops out behind as a sticker edge and stays */
+.ht-2::before, .ht-2::after { content: attr(data-twin); position: absolute; inset: 0; pointer-events: none; }
+.ht-2::before { z-index: 1; color: var(--blue); translate: 0 0; animation: twin-pop 0.9s 2.6s var(--ease-swing) forwards; }
+/* twin 2: outline copy that slides away and fades: "there is no twin" */
+.ht-2::after { z-index: 0; color: transparent; -webkit-text-stroke: 2px var(--ink); opacity: 0.9; animation: twin-leave 2.4s 3s var(--ease-in) forwards; }
+@keyframes twin-pop { to { translate: -0.035em 0.035em; } }
+@keyframes twin-leave { 0% { translate: 0 0; opacity: 0.9; } 100% { translate: -0.42em 0.02em; opacity: 0.18; } }
+
+/* the rain: paper confetti over everything, never catching clicks */
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+/* left side: ghost bow line drawing + a real polaroid */
+.ghost-bow { position: absolute; z-index: 0; top: 30%; inset-inline-end: -4vw; width: 40vw; max-width: 560px; overflow: visible; rotate: -12deg; }
+.ghost-bow path { fill: none; stroke: var(--lavender); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.polaroid { position: absolute; z-index: 3; top: 55%; inset-inline-end: 8%; width: 168px; margin: 0; padding: 10px 10px 34px; background: var(--lavender); rotate: 7deg; box-shadow: 0 18px 30px -14px rgba(13, 11, 14, 0.35); transition: rotate 0.4s var(--ease-swing), scale 0.4s var(--ease-swing); }
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 70px; height: 24px; translate: -50% 0; rotate: -4deg; background: rgba(162, 210, 255, 0.85); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.polaroid figcaption { position: absolute; inset: auto 0 8px; text-align: center; font-family: var(--font-ribua), sans-serif; font-weight: 500; font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .polaroid:hover { rotate: 0deg; scale: 1.06; } }
+
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.hero-canvas.is-ready { opacity: 1; }
+.hero-fallback { position: absolute; z-index: 2; left: 50%; bottom: 14%; width: 34vmin; aspect-ratio: 1.2; translate: -50% 0; border-radius: 12px; background: var(--lavender); }
+
+.jewel { position: absolute; z-index: 3; width: 48px; height: 48px; animation: bob 6s ease-in-out infinite; }
+.j-heart { top: 47%; inset-inline-end: 27%; }
+.j-star { top: 50%; inset-inline-start: 26%; width: 40px; animation-delay: -2s; }
+.j-flower { bottom: 12%; inset-inline-end: 30%; width: 30px; animation-delay: -4s; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(10deg); } }
+
+/* round stamp */
+.stamp { position: absolute; z-index: 4; top: 50%; inset-inline-end: calc(8% + 118px); width: 112px; aspect-ratio: 1; display: grid; place-items: center; color: var(--ink); }
+.stamp::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--blue); }
+.stamp-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+.stamp-ring text { font-family: var(--font-ribua-text), sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; fill: var(--ink); }
+.stamp-core { position: relative; display: grid; place-items: center; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); line-height: 1; }
+.stamp-core strong { font-family: var(--font-ribua), sans-serif; font-weight: 900; font-size: 26px; }
+.stamp-core small { font-size: 10px; font-weight: 600; margin-top: -10px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* note with an arrow to the tag */
+.note { position: absolute; z-index: 3; top: 52%; inset-inline-start: 7%; margin: 0; font-family: var(--font-ribua), sans-serif; font-weight: 300; font-size: 24px; line-height: 1.15; color: var(--ink); rotate: -5deg; opacity: 0; transition: opacity 0.6s 0.3s; }
+.note-arrow { display: block; width: 110px; margin-top: 6px; margin-inline-start: 30px; overflow: visible; }
+.note-arrow path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* gift tag: a real tag shape (cut corners, eyelet), no box around the field */
+.tag { position: absolute; z-index: 4; top: 63%; inset-inline-start: 12%; width: 250px; padding: 22px 26px 16px 58px; background: var(--blue); color: var(--ink); clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 50%); filter: drop-shadow(0 16px 20px rgba(13, 11, 14, 0.18)); transform-origin: 0 50%; opacity: 0; translate: 0 -24px; transition: opacity 0.5s, translate 0.7s var(--ease-swing); }
+[dir="rtl"] .tag { clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); padding: 22px 58px 16px 26px; transform-origin: 100% 50%; }
+.hero.is-built .tag { opacity: 1; translate: 0 0; animation: swing 4.5s 0.7s ease-in-out infinite; }
+.hero.is-built .note { opacity: 1; }
+.tag-hole { position: absolute; top: 50%; right: 16px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 3px var(--lavender); }
+.tag-label { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+.tag-input { width: 100%; box-sizing: border-box; margin-top: 2px; min-height: 46px; border: 0; border-bottom: 1px solid rgba(13, 11, 14, 0.45); background: transparent; font-family: var(--font-ribua), sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -0.01em; color: var(--ink); padding: 0; }
+.tag-input:focus { outline: none; border-bottom-color: var(--ink); }
+.tag:focus-within { animation-play-state: paused; }
+.tag:focus-within .tag-input { border-bottom-width: 2px; }
+.tag-hint { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; }
+@keyframes swing { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+.rope { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; opacity: 0; transition: opacity 0.4s; }
+.hero.is-built .rope { opacity: 1; }
+.rope path { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+
+/* bottom corners */
+.hero-foot { position: absolute; z-index: 5; inset: auto 0 0; padding: 0 clamp(20px, 4vw, 56px) clamp(20px, 4svh, 40px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; pointer-events: none; }
+.hero-foot > * { pointer-events: auto; }
+.hero-act { max-width: 380px; }
+.hero-lead { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-meta { margin: 0; text-align: end; line-height: 1.7; font-weight: 500; }
+.hero-meta strong { font-weight: 700; }
+
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .polaroid { width: 140px; }
+  .tag { top: 60%; }
+}
+
+/* phone */
+@media (max-width: 760px) {
+  :root { --header-h: 62px; }
+  .header-logo svg { height: 42px; }
+  .hero-title { inset-block-start: calc(var(--header-h) + 2svh); }
+  .ht-1 { font-size: min(13vw, 8svh); padding-inline-start: 8vw; }
+  .ht-2 { font-size: min(21vw, 13svh); translate: 0 0; }
+  .ghost-bow { display: none; }
+  .polaroid { width: 84px; padding: 5px 5px 16px; top: auto; bottom: calc(18% + 30px); inset-inline-end: 4%; }
+  .polaroid figcaption { display: none; }
+  .polaroid::before { width: 40px; height: 14px; top: -7px; }
+  .stamp { width: 70px; top: auto; bottom: calc(18% + 118px); inset-inline-end: calc(4% + 58px); }
+  .stamp-ring text { font-size: 15px; }
+  .stamp-core strong { font-size: 22px; }
+  .stamp-core small { font-size: 9px; margin-top: -8px; }
+  .note { display: none; }
+  .jewel { width: 30px; height: 30px; }
+  .j-heart { top: 30%; inset-inline-end: 8%; }
+  .j-star { top: 33%; inset-inline-start: 8%; }
+  .j-flower { display: none; }
+  .tag { top: auto; bottom: calc(18% + 20px); inset-inline-start: 4%; width: 206px; }
+  [dir="rtl"] .tag { padding: 18px 48px 12px 18px; }
+  .tag-input { font-size: 22px; min-height: 44px; }
+  .tag-hint { font-size: 11.5px; }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 16px 18px; }
+  .hero-act { max-width: none; }
+  .hero-lead { display: none; }
+  .hero-ctas .btn { flex: 1; min-height: 50px; padding: 0 14px; font-size: 16px; }
+  .hero-meta { text-align: center; font-size: 12px; line-height: 1.5; }
+}
+

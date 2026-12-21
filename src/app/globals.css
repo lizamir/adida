@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
+/* Adida v3 palette, round 8 (Liz, 20.12): calm boutique colours. Cream ground, dark plum
+   text, smoky rose accent, with blush and linen as the soft surfaces. The old names stay as
+   roles so nothing breaks: --pink = blush surface, --lavender = linen surface, --blue = rose accent. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #faf5ef;
+  --ink: #302332; /* dark plum, no black anywhere */
+  --rose: #c58e9d; /* smoky rose: the one accent */
+  --pink: #f3e2e2; /* blush */
+  --lavender: #ebe1d6; /* linen */
+  --blue: var(--rose);
+  --ease-swing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 72px;
+  /* role aliases */
+  --bg: var(--cream); --fg: var(--ink); --accent: var(--rose); --muted: var(--lavender); --line: rgba(48, 35, 50, 0.18); --surface: var(--pink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-ribua), system-ui, sans-serif;
+  --font-sans: var(--font-ribua-text), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; scrollbar-color: var(--rose) var(--cream); }
+::selection { background: var(--blue); color: var(--ink); }
+input { caret-color: var(--ink); }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ribua-text), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } }
+.tiny { font-size: 13px; letter-spacing: 0.03em; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; inset-inline-start: 12px; top: -60px; z-index: 100; background: var(--blue); color: var(--ink); padding: 10px 16px; border-radius: 10px; }
+.skip:focus { top: 12px; }
+
+/* buttons: blue pill for the main action, ink outline for the second */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform 0.25s var(--ease-swing), background 0.2s, color 0.2s; white-space: nowrap; }
+.btn:active { transform: scale(0.97); transition-duration: 0.16s; }
+.btn-primary { background: var(--blue); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(48, 35, 50, 0.45); }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.btn-ic { width: 20px; height: 20px; flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover { background: var(--lavender); }
+  .btn-ghost:hover { background: var(--lavender); box-shadow: inset 0 0 0 1.5px var(--lavender); }
+}
+
+/* header floats on the pink hero */
+.header { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--header-h); display: flex; align-items: center; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.header-logo { display: flex; align-items: center; min-height: 44px; color: var(--ink); }
+.header-logo svg { height: 50px; width: auto; }
+.header-nav { display: flex; gap: 30px; }
+.header-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 0; background: linear-gradient(currentColor, currentColor) 100% 85% / 0 1.5px no-repeat; transition: background-size 0.3s var(--ease-in); }
+@media (hover: hover) and (pointer: fine) { .header-nav a:hover { background-size: 100% 1.5px; } }
+.sm-only { display: none; }
+@media (max-width: 900px) { .header-nav { display: none; } }
+@media (max-width: 520px) { .hide-sm { display: none; } .btn-sm { width: 44px; padding: 0; } }
+
+/* ── aurora backgrounds (Liz liked these, round 5): soft glows in the corners, palette only ── */
+.aurora-pink { background: radial-gradient(ellipse 60% 50% at 50% 62%, #f6e6e4, transparent 70%), var(--cream); }
+.aurora-lav { background: radial-gradient(ellipse 70% 60% at 50% 45%, #fbf7f2, transparent 70%), #f1e4df; }
+
+/* ── opening: one swing of the logo tag wipes the lavender curtain off the hero ── */
+.intro { position: fixed; inset: 0; z-index: 90; overflow: hidden; }
+.intro.is-sweeping { pointer-events: none; }
+.intro-face { position: absolute; inset: 0; }
+.intro-cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.intro-tag { position: absolute; left: 0; top: 0; aspect-ratio: 1 / 1.25; background: var(--pink); color: var(--ink); transform-origin: 50% 9%; clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); filter: drop-shadow(8px 14px 10px rgba(48, 35, 50, 0.25)); will-change: transform; }
+.intro-eyelet { position: absolute; top: 8%; left: 50%; width: 14px; height: 14px; translate: -50% 0; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 3px var(--ink); }
+.intro-logo { position: absolute; left: 10%; top: 36%; width: 80%; height: auto; }
+.intro-skip { position: absolute; bottom: 20px; inset-inline-start: 20px; min-width: 64px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.5); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; pointer-events: auto; }
+.intro.is-sweeping .intro-skip { opacity: 0; transition: opacity 0.3s; }
+
+/* ── hero: the 3D gift box on the pink aurora, a giant 3-word headline, ornaments to drag in ── */
+.gh-hero { position: relative; height: 100svh; overflow: hidden; isolation: isolate; }
+.gh-title { position: absolute; z-index: 1; inset: calc(var(--header-h) - 1svh) 0 auto; margin: 0; font-family: var(--font-ribua), sans-serif; color: var(--ink); line-height: 0.8; letter-spacing: -0.03em; pointer-events: none; }
+.gh-title > span:not(.sr-only) { display: block; white-space: nowrap; }
+.gh-t1 { font-weight: 300; font-size: min(6.6vw, 11svh); padding-inline-start: 15vw; animation: word-in 0.8s var(--ease-in) both; }
+@keyframes word-in { from { opacity: 0; filter: blur(10px); transform: translateY(18%); } }
+.gh-t2 { width: max-content; margin-inline: auto; translate: -2vw 0; font-weight: 900; font-size: min(19.5vw, 31svh); margin-top: -0.06em; }
+.gh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.gh-canvas.is-ready { opacity: 1; }
+.gh-fallback { position: absolute; z-index: 2; left: 50%; bottom: 14%; width: 34vmin; aspect-ratio: 1.2; translate: -50% 0; border-radius: 3px; background: var(--lavender); }
+.gh-confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+/* glow per occasion: four aurora layers that cross-fade (palette only) */
+.gh-aur { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+.gh-aur.is-on { opacity: 1; }
+.aur-birth { background: radial-gradient(ellipse 55% 48% at 50% 66%, #f4e3e3, transparent 72%), var(--cream); }
+.aur-teacher { background: radial-gradient(ellipse 55% 48% at 50% 66%, #efe5da, transparent 72%), var(--cream); }
+.aur-friend { background: radial-gradient(ellipse 55% 48% at 50% 66%, #f2dedf, transparent 72%), var(--cream); }
+.aur-home { background: radial-gradient(ellipse 55% 48% at 50% 66%, #ede4d8, transparent 72%), var(--cream); }
+
+/* the generated ribbon swirl: rises out of the box, behind the letters (depth: glow, ribbon, word, box, confetti) */
+.gh-ribbon { position: absolute; z-index: 0; left: 64%; top: 6%; height: 70svh; pointer-events: none; will-change: translate; }
+.gh-ribbon img { display: block; height: 100%; width: auto; animation: ribbon-float 9s ease-in-out infinite; filter: saturate(1.25) brightness(1.05) drop-shadow(8px 18px 16px rgba(48, 35, 50, 0.14)); }
+@keyframes ribbon-float { 50% { transform: translateY(-14px) rotate(-2deg); } }
+
+/* occasion tabs + pause (auto-advance over 5s needs a stop button) */
+.gh-rail { display: flex; align-items: center; gap: 2px; border-bottom: 1px solid var(--line); }
+.gh-chip { position: relative; min-height: 44px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: rgba(48, 35, 50, 0.76); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; transition: color 0.25s; white-space: nowrap; }
+.gh-chip.is-on { color: var(--ink); }
+.gh-chip.is-on::after { content: ""; position: absolute; inset: auto 14px -1px; height: 2px; background: var(--ink); }
+.gh-chip-timer { position: absolute; z-index: 1; inset: auto 14px -1px; height: 2px; background: var(--rose); transform-origin: right; animation: chip-timer 7s linear both; }
+@keyframes chip-timer { from { transform: scaleX(0); } }
+.gh-pause { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.gh-pause svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) { .gh-chip:not(.is-on):hover, .gh-pause:hover { color: var(--ink); } }
+
+/* ornaments: the brand marks, floating; drag (or tap) them into the box */
+.gh-orns { list-style: none; margin: 0; padding: 0; }
+.gh-orn-slot { position: absolute; z-index: 4; }
+.slot-0 { top: 52%; left: 16%; }
+.slot-1 { top: 36%; left: 88%; }
+.slot-2 { top: 66%; left: 84%; }
+.slot-3 { top: 68%; left: 6%; }
+.gh-orn-slot { animation: orn-in 0.7s var(--ease-swing) both; }
+.slot-1 { animation-delay: 0.08s; } .slot-2 { animation-delay: 0.16s; } .slot-3 { animation-delay: 0.24s; }
+@keyframes orn-in { from { opacity: 0; transform: translateY(24px) scale(0.6); } }
+.gh-orn { display: grid; place-items: center; width: 130px; height: 130px; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: grab; touch-action: none; opacity: 0; scale: 0.4; transition: opacity 0.5s, scale 0.6s var(--ease-swing); }
+.gh-hero.is-built .gh-orn { opacity: 1; scale: 1; }
+.gh-orn-mark { width: 124px; height: 124px; object-fit: contain; pointer-events: none; user-select: none; filter: drop-shadow(6px 16px 14px rgba(48, 35, 50, 0.22)); animation: bob 7s ease-in-out infinite; }
+.slot-1 .gh-orn-mark { animation-delay: -1.5s; }
+.slot-2 .gh-orn-mark { animation-delay: -3s; }
+.slot-3 .gh-orn-mark { animation-delay: -4.5s; }
+.gh-orn.is-drag { cursor: grabbing; z-index: 6; }
+.gh-orn.is-drag .gh-orn-mark { animation-play-state: paused; scale: 1.15; transition: scale 0.25s var(--ease-swing); }
+.gh-hero.is-hot .gh-orn.is-drag .gh-orn-mark { scale: 1.35; }
+.gh-orn.is-back { transition: translate 0.5s var(--ease-swing), opacity 0.5s, scale 0.6s var(--ease-swing); }
+.gh-orn.is-in { opacity: 0 !important; scale: 0.2 !important; pointer-events: none; transition: none; }
+.gh-hero.is-built .gh-orn:not(.is-in):not(.is-flying) { transition: opacity 0.6s 0.2s, scale 0.7s 0.2s var(--ease-swing); }
+.gh-orn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .gh-orn:not(.is-drag):hover .gh-orn-mark { scale: 1.12; transition: scale 0.3s var(--ease-swing); } }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(3deg); } }
+
+/* handwritten hint pointing at the heart */
+.gh-note { position: absolute; z-index: 3; top: 43%; left: 5%; margin: 0; font-family: var(--font-ribua), sans-serif; font-weight: 300; font-size: 24px; line-height: 1.15; color: var(--ink); rotate: -5deg; opacity: 0; transition: opacity 0.6s 0.6s; pointer-events: none; }
+.gh-note[data-on="1"] { opacity: 1; }
+.gh-note-arrow { display: block; width: 100px; margin-top: 6px; margin-inline-start: 20px; overflow: visible; scale: -1 1; }
+.gh-note-arrow path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* bottom corners: the name field on the start side, actions on the end side */
+.gh-foot { position: absolute; z-index: 5; inset: auto 0 0; padding: 0 clamp(20px, 4vw, 56px) clamp(18px, 3.5svh, 36px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; pointer-events: none; }
+.gh-foot > * { pointer-events: auto; }
+.gh-act { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.gh-act .sw-meta { text-align: end; }
+
+.sw-field { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 30px; border-radius: 3px; background: #fffdfa; box-shadow: 0 1px 0 var(--line), 0 14px 30px -20px rgba(48, 35, 50, 0.45); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); }
+.sw-field::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; translate: 0 -50%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--rose); }
+[dir="rtl"] .sw-field { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 30px; border-radius: 3px; background: #fffdfa; box-shadow: 0 1px 0 var(--line), 0 14px 30px -20px rgba(48, 35, 50, 0.45); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); }
+.sw-field::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; translate: 0 -50%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--rose); }
+.sw-field-label { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.sw-input { width: 9.5em; min-height: 44px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; padding: 0 6px; background: transparent; color: var(--ink); font-family: var(--font-ribua), sans-serif; font-weight: 900; font-size: 21px; }
+.sw-input:focus { outline: none; border-bottom-color: var(--rose); box-shadow: 0 2px 0 var(--rose); }
+.sw-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sw-meta { margin: 0; text-align: center; font-weight: 500; }
+.sw-meta strong { font-weight: 700; }
+
+
+/* phone */
+@media (max-width: 760px) {
+  :root { --header-h: 62px; }
+  .header-logo svg { height: 42px; }
+  .gh-t1 { font-size: min(8.4vw, 6svh); padding-inline-start: 4vw; }
+  .gh-t2 { font-size: min(21vw, 13svh); translate: 0 0; }
+  .gh-title { inset-block-start: calc(var(--header-h) + 2svh); }
+  .slot-0 { top: 28%; left: 3%; }
+  .slot-1 { top: 26%; left: 79%; }
+  .slot-2 { top: 58%; left: 80%; }
+  .slot-3 { top: 58%; left: 3%; }
+  .gh-ribbon { left: 66%; top: 16%; height: 46svh; }
+  .gh-rail { width: 100%; justify-content: space-between; }
+  .gh-chip { flex: 1; padding: 0 6px; font-size: 14px; }
+  .gh-orn { width: 78px; height: 78px; }
+  .gh-orn-mark { width: 74px; height: 74px; }
+  .gh-note { display: none; }
+  .gh-foot { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 14px 16px; }
+  .gh-act { align-items: stretch; }
+  .gh-act .sw-meta { text-align: center; }
+  .sw-field { justify-content: space-between; }
+  .sw-field-label { font-size: 14px; }
+  .sw-input { flex: 1; min-width: 0; width: auto; }
+  .sw-ctas { width: 100%; flex-wrap: nowrap; }
+  .sw-ctas .btn { flex: 1; min-height: 50px; padding: 0 12px; font-size: 16px; }
+  .sw-meta { font-size: 12px; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
 }

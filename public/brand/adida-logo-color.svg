@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="color:#17110f;background:#f9cdbf" class="logo-svg" viewBox="0 0 220 92" role="img" aria-label="Adida">
+    <g transform="translate(74 0)">
+      <path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21Z" fill="#e8317f" transform="translate(0 2) scale(.95)"/>
+      <path d="M12 2.5c.9 5.3 3.3 7.7 8.6 8.6-5.3.9-7.7 3.3-8.6 8.6-.9-5.3-3.3-7.7-8.6-8.6 5.3-.9 7.7-3.3 8.6-8.6Z" fill="#ff8a1f" transform="translate(25 0) scale(1.05)"/>
+      <path d="M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM12 2a3 3 0 0 1 3 3c0 1.1-.6 2-1.4 2.6A3 3 0 1 1 18.4 12 3 3 0 1 1 13.6 16.4 3 3 0 1 1 10.4 16.4 3 3 0 1 1 5.6 12 3 3 0 1 1 10.4 7.6 3 3 0 0 1 12 2Z" fill="#7bbf1e" transform="translate(51 2) scale(.95)"/>
+    </g>
+    <text style="font-family:Fredoka,sans-serif" x="110" y="64" text-anchor="middle" fill="currentColor" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" letter-spacing="1.5">ADIDA</text>
+    <text style="font-family:Fredoka,sans-serif" x="110" y="86" text-anchor="middle" fill="currentColor" font-family="Fredoka, sans-serif" font-weight="500" font-size="10.5" letter-spacing="5.2">GIFT STUDIO</text>
+  </svg>
