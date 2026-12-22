@@ -95,6 +95,34 @@ export function Listen() {
   );
 }
 
+// Real WhatsApp messages to Adi (Liz sent the screenshots, 22.12). Word for word; "…" and [ ] mark what was cut.
+// No names, only the messages (Liz, 22.12). A child's name was taken out.
+const THANKS = [
+  { about: "על הכיסוי", before: "…והוצאתי את הכיסוי שמרגיש", big: "כל כך רך ונעים", after: "תודה רבה!!" },
+  { about: "על המדבקות", before: "", big: "יצא מהמם ממש", after: "[היא] ממש שמחה והחברות כולן התלהבו מהמדבקות ומהתמונות שלה והכל.. תודה!!" },
+  { about: "על עדי", before: "עדי תקשיבי", big: "את אלופה", after: "כמה אנרגיה גאה בך" },
+];
+/** Greeting cards tucked under the satin ribbon of the box. */
+export function Thanks() {
+  const ref = useTravel<HTMLElement>(0.8, 0.45);
+  return (
+    <section id="thanks" ref={ref} className="th" aria-labelledby="th-title">
+      <h2 id="th-title" className="big"><span>קיבלו מתנה.</span> כתבו תודה.</h2>
+      <ul>
+        {THANKS.map((t, i) => (
+          <li key={t.about} style={{ "--i": i } as React.CSSProperties}>
+            <figure>
+              <figcaption>{t.about}</figcaption>
+              <blockquote>{t.before && <span>{t.before} </span>}<b>{t.big}</b> <span>{t.after}</span></blockquote>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="note">הודעות אמיתיות שעדי קיבלה בוואטסאפ, גם מהמשפחה. חלקן מקוצרות.</p>
+    </section>
+  );
+}
+
 const QA = [
   ["תוך כמה זמן זה מוכן?", "עד שבוע מהאישור של ההדמיה."],
   ["איך זה מגיע?", "בדואר ישראל לכל הארץ, 20 ₪. או איסוף מחריש, בתיאום עם עדי."],
@@ -172,7 +200,7 @@ export function Footer() {
     <footer className="ft">
       <p className="ft-word" aria-hidden="true">ADIDA</p>
       <div>
-        <nav aria-label="תחתון"><a href="#gifts">כל המתנות</a><a href="#how">איך מזמינים</a><a href="#bulk">הזמנות גדולות</a><a href="#listen">מי זאת עדי</a><a href="#faq">שאלות</a></nav>
+        <nav aria-label="תחתון"><a href="#gifts">כל המתנות</a><a href="#how">איך מזמינים</a><a href="#bulk">הזמנות גדולות</a><a href="#listen">מי זאת עדי</a><a href="#thanks">מה כתבו לעדי</a><a href="#faq">שאלות</a></nav>
         <address>
           <a href="tel:+972507257190"><span dir="ltr">050‑7257190</span></a>
           <a href="mailto:Adistrasler@gmail.com">Adistrasler@gmail.com</a>
