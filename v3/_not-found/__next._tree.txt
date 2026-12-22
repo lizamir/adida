@@ -1,5 +1,5 @@
-:HL["/adida/v3/_next/static/chunks/1n9ixh1sd1syi.css","style"]
+:HL["/adida/v3/_next/static/chunks/24-xwl8g5-bek.css","style"]
 :HL["/adida/v3/img/world/bow.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"rsxj3q2SKliSByTm0uw7N","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"u81XjCCeCui9a4jxWF5qV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
