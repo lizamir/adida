@@ -1,12 +1,10 @@
-:HL["/adida/v3/_next/static/chunks/1av-surrlq0gy.css","style"]
-:HL["/adida/v3/_next/static/media/1624e7febeee3f7f-s.p.3gpd967j-3bao.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/adida/v3/_next/static/chunks/1n9ixh1sd1syi.css","style"]
+:HL["/adida/v3/_next/static/media/00dac0bae750d4f8.p.1j7n9-_tsz14j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/adida/v3/_next/static/media/61715dc81dd9b4e8-s.p.0ez3bnoxb63ra.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/adida/v3/_next/static/media/RibuaText_Regular-s.p.2zomb0fz780u3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/adida/v3/_next/static/media/RibuaText_SemiBold-s.p.2lrydc9ws2a4e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/adida/v3/_next/static/media/Ribua_Black-s.p.2gc45i1gt9cdk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/adida/v3/_next/static/media/Ribua_Light-s.p.2smfis0f0bgpk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/adida/v3/_next/static/media/Ribua_Medium-s.p.1nc2xh-ev-f1_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/adida/v3/_next/static/media/Ribua_Thin-s.p.0gqw2af2hdf2s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/adida/v3/_next/static/media/a0d824385ffb5de4-s.p.0r-hpxzff6_t9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/adida/v3/img/world/bow.webp","image",{"fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"WXHugW2bu1Nnn2zoiIYif","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"rsxj3q2SKliSByTm0uw7N","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
