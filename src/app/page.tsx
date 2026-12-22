@@ -1,26 +1,26 @@
-import { Header } from "@/components/Header";
-import { GiftHero } from "@/components/GiftHero";
-import { Intro } from "@/components/Intro";
-import { BoxStage, NameStage, OccasionStage, Reveal } from "@/components/Showcase";
-import { About, Bulk, Closing, Footer } from "@/components/Outro";
+import { Header } from "@/components/world/Header";
+import { Loader } from "@/components/world/Loader";
+import { Shop } from "@/components/world/Shop";
+import { Stage } from "@/components/world/Stage";
+import { Close, Crowd, Faq, Footer, Listen, Steps } from "@/components/world/Story";
 
+// The home page, round 25 (Liz, 22.12): the site is a gift, and one long scroll flies through its rooms.
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#main">דלגו לתוכן</a>
-      <Intro />
+      <a className="skip" href="#gifts">דלגו לכל המתנות</a>
+      <Loader />
       <Header />
       <main id="main">
-        <GiftHero />
-        <OccasionStage />
-        <NameStage />
-        <BoxStage />
-        <About />
-        <Bulk />
-        <Closing />
+        <Stage />
+        <Shop />
+        <Steps />
+        <Crowd />
+        <Listen />
+        <Faq />
+        <Close />
       </main>
       <Footer />
-      <Reveal />
     </>
   );
 }
