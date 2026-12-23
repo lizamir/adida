@@ -121,13 +121,29 @@
 .st-nav a { color: var(--deep); text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) { .st-nav > :not([aria-current]):hover { background: var(--pink); } }
 
-/* the gift closes */
-.cl { height: 260svh; position: relative; }
-.cl-view { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--pink); --open: 1; --off: 1; }
-.cl-inside { position: absolute; inset: 0; display: grid; place-items: center; }
-.cl-inside .gp { height: 76svh; max-width: 86vw; }
-.cl .h-a { font-size: min(7vw, 14svh); } .cl .h-b { font-size: min(7vw, 13svh); }
+/* the gifts drop into the box, the lid folds shut, the camera dives onto it and the ribbon ties (Packing.tsx) */
+.cl { height: 520svh; position: relative; }
+.cl-view { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--pink); --off: 1; --dive: 0; --shut: 0; --skin: 0; --knock: 0; }
+.cl .h-a { font-size: min(6.1vw, 12.4svh); } .cl .h-b { font-size: min(7vw, 13svh); }
 .cl .h-word { white-space: nowrap; } .cl bdi { font-size: calc(1em * min(1, 4.4 / var(--n, 4))); }
+.cl .door-in { box-shadow: none; background: linear-gradient(180deg, rgb(255 210 200 / 0.14), transparent 45%, rgb(70 0 14 / 0.26)), var(--img-linen) 0 0 / 200px, var(--red); }
+.cl .lid { opacity: var(--skin); visibility: hidden; } .cl .is-tied .lid { visibility: visible; }
+.cl .h-word, .cl .h-go { opacity: calc(1 - var(--off) * 1.6); }
+.pk { --bh: min(80svh, 118vw); position: absolute; left: 50%; bottom: 7svh; height: var(--bh); aspect-ratio: 721 / 1000; margin-left: calc(var(--bh) * -0.3605); transform-origin: 50.2% 60%; transform: translateY(calc(var(--knock) * 0.7svh - var(--dive) * 4svh)) scale(calc(1 + var(--dive) * var(--dive) * 7)); }
+.pk > img, .pk-lid img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.pk-front { z-index: 4; }
+.pk-ground { position: absolute; left: -4%; right: -4%; bottom: -3.4%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(90 10 30 / 0.55), transparent); }
+/* a camera high above the hinge: at 90 degrees the lid covers exactly the opening of the photo */
+.pk-lid { position: absolute; inset: 0; z-index: 0; perspective: calc(var(--bh) * 2.709); perspective-origin: 50% -78.7%; }
+.is-shutting .pk-lid { z-index: 3; }
+.pk-lid > * { position: absolute; inset: 0; backface-visibility: hidden; transform-origin: 50% 47%; }
+.pk-lid > div { transform: rotateX(calc(var(--shut) * -90deg)); }
+.pk-lid > i { inset: 0 8.6% 53% 9.4%; transform-origin: 50% 100%; transform: rotateX(calc(var(--shut) * -90deg)) rotateY(180deg); background: linear-gradient(0deg, rgb(255 210 200 / 0.14), transparent 45%), var(--img-linen) 0 0 / 120px, var(--red); }
+.pk-lid b { position: absolute; inset: 17% 0 auto; text-align: center; font: 700 calc(var(--bh) * 0.098)/1 var(--font-fredoka); color: var(--milk); }
+.pk-gift { position: absolute; z-index: 1; transform: translateY(calc(var(--up, 0) * -118svh - var(--hop, 0) * 0.1svh)) rotate(calc(var(--r) + var(--up, 0) * var(--r) * 6)) scale(calc(1 + var(--up, 0) * 0.75)); }
+.pk-gift .gp { filter: drop-shadow(5px 9px 7px rgb(70 5 20 / 0.42)); }
+.pk-gift.is-front { z-index: 2; }
+.pk-say { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 6svh var(--gut) 0; font: 300 min(24svh, (50vw - 30svh - var(--gut)) / 2.85)/0.9 var(--font-ribua); color: var(--red); opacity: calc(1 - var(--dive) * 4); } .pk-say b { font-weight: 900; }
 
 @media (max-width: 1100px) and (min-width: 761px) { .h-go { width: 26vw; } .h-tag { width: 30vw; } }
 
@@ -140,6 +156,7 @@
   .band { display: block; position: absolute; inset: 0 0 auto; padding: 74px 16px 14px; background: linear-gradient(90deg, rgb(120 60 30 / 0.12), transparent 12% 88%, rgb(120 60 30 / 0.12)), var(--milk); color: var(--red); font: 900 min(15.4vw, 9.4svh)/0.98 var(--font-ribua); white-space: nowrap; box-shadow: 0 8px 16px rgb(60 0 10 / 0.4); transform: translateY(calc(var(--off, 0) * -115%)); }
   .band span { display: block; font-weight: 300; }
   .cl .band { font-size: min(11.6vw, 8svh); }
+  .cl { height: 440svh; } .pk { bottom: 10svh; } .pk-say { align-items: flex-start; justify-content: center; gap: 0.28em; padding: 92px 12px 0; font-size: min(17.5vw, 13svh); }
   .h-go { width: calc(50vw - var(--w) / 2 - 26px); font-size: 16px; line-height: 1.42; gap: 12px; bottom: max(20px, 3svh); }
   .h-go .btn, .h-go .wa { padding: 10px 14px; font-size: 16px; }
   .h-tag { top: auto; bottom: max(24px, 4svh); left: 10px; width: calc(50vw - var(--w) / 2 - 18px); padding: 14px 12px 16px 16px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
@@ -159,14 +176,17 @@
   .st-nav { bottom: 14px; width: calc(100vw - 24px); justify-content: space-between; } .st-nav > * { padding: 0 10px; font-size: 15px; }
 }
 
+/* a tablet held upright: the words stand above the box */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) { .pk { --bh: min(66svh, 100vw); } .pk-say { align-items: flex-start; justify-content: center; gap: 0.28em; padding: 104px var(--gut) 0; font-size: min(16vw, 13svh); } }
+
 /* no motion (or no script): the same rooms, one under another */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .st, .cl { height: auto; } .st-view { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; }
   .lid { position: relative; height: 100svh; }
   .rm { position: relative; inset: auto; height: 100svh; visibility: visible; pointer-events: auto; overflow: hidden; background: var(--milk); } .rm-text { opacity: 1; }
   .st-nav { display: none; }
-  .cl-view { --open: 0; --off: 0; }
-  .cl-inside { display: none; } .cl .lid { position: absolute; }
+  .cl-view { --off: 0; --skin: 1; }
+  .pk, .pk-say { display: none; } .cl .lid { position: absolute; visibility: visible; }
 }
 
 /* a low window (landscape phone, small laptop with toolbars) */
@@ -182,7 +202,7 @@
 @media (max-width: 760px) and (max-height: 540px) { .rm.rm-friend .rm-word { color: var(--wine); } }
 /* a phone on its side */
 @media (min-width: 761px) and (max-height: 480px) {
-  .lid { --w: 48px; }
+  .lid { --w: 48px; } .cl .h-a { font-size: 11.4svh; }
   .h-tag { top: 70px; padding: 8px 20px 10px; } .h-field { grid-template-columns: auto 1fr; align-items: center; gap: 12px; font-size: 15px; } .h-input { min-height: 44px; font-size: 26px; }
   .h-go { font-size: 16px; gap: 10px; bottom: 18px; width: 32vw; }
   .rm-word, .rm-friend .rm-word { font-size: min(10vw, 20svh); }

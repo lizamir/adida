@@ -1,8 +1,11 @@
+import { Crowd } from "@/components/world/Crowd";
 import { Header } from "@/components/world/Header";
 import { Loader } from "@/components/world/Loader";
+import { Packing } from "@/components/world/Packing";
 import { Shop } from "@/components/world/Shop";
 import { Stage } from "@/components/world/Stage";
-import { Close, Crowd, Faq, Footer, Listen, Steps, Thanks } from "@/components/world/Story";
+import { Faq, Footer, Listen, Steps } from "@/components/world/Story";
+import { Thanks } from "@/components/world/Thanks";
 
 // The home page, round 25 (Liz, 22.12): the site is a gift, and one long scroll flies through its rooms.
 export default function Home() {
@@ -19,7 +22,7 @@ export default function Home() {
         <Listen />
         <Thanks />
         <Faq />
-        <Close />
+        <Packing />
       </main>
       <Footer />
     </>
